@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sign In - MongoDB Connection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        .step {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Sign In MongoDB Connection Test</h1>
+        <p>This page tests the connection between your login form and MongoDB database.</p>
+
+        <div class="step">
+            <strong>Step 1:</strong> First, let's check if the server is responding
+        </div>
+        
+        <button onclick="testServerConnection()">Test Server Connection</button>
+
+        <div class="step">
+            <strong>Step 2:</strong> Create a test user to login with
+        </div>
+
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" placeholder="Enter username" value="testlogin123">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="Enter email" value="testlogin123@example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Enter password" value="mypassword123">
+        </div>
+
+        <button onclick="createTestUser()">Create Test User</button>
+        <button onclick="testLogin()">Test Login</button>
+        <button onclick="checkAllUsers()">View All Users</button>
+        <button onclick="clearResult()">Clear Results</button>
+
+        <div class="step">
+            <strong>Step 3:</strong> Test the actual login page functionality
+        </div>
+
+        <button onclick="testActualLoginPage()">Test Login Page JavaScript</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+
+        function showResult(message, type = 'info') {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = `result ${type}`;
+            resultDiv.textContent = message;
+        }
+
+        function clearResult() {
+            document.getElementById('result').textContent = '';
+        }
+
+        async function testServerConnection() {
+            try {
+                showResult('🔄 Testing server connection...', 'info');
+                
+                const response = await fetch('http://localhost:5000');
+                const text = await response.text();
+                
+                if (response.ok) {
+                    showResult(`✅ Server is running!\nResponse: ${text}\nStatus: ${response.status}`, 'success');
+                } else {
+                    showResult(`⚠️ Server responded but with error\nStatus: ${response.status}\nResponse: ${text}`, 'error');
+                }
+            } catch (error) {
+                showResult(`❌ Server connection failed: ${error.message}\n\nMake sure to start the server with:\ncd server\nnpm start`, 'error');
+            }
+        }
+
+        async function createTestUser() {
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !email || !password) {
+                showResult('❌ Please fill in all fields', 'error');
+                return;
+            }
+
+            try {
+                showResult('🔄 Creating test user...', 'info');
+                
+                const response = await fetch(`${API_BASE}/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        email: email,
+                        password: password
+                    }),
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(`✅ User created successfully!\n\nUser Details:\n${JSON.stringify(data, null, 2)}`, 'success');
+                } else {
+                    showResult(`❌ User creation failed!\nStatus: ${response.status}\nResponse: ${JSON.stringify(data, null, 2)}`, 'error');
+                }
+
+            } catch (error) {
+                showResult(`❌ Error creating user: ${error.message}`, 'error');
+            }
+        }
+
+        async function testLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                showResult('❌ Please fill in username and password', 'error');
+                return;
+            }
+
+            try {
+                showResult('🔄 Testing login...', 'info');
+                
+                const response = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    }),
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(`✅ Login successful!\n\nLogin Response:\n${JSON.stringify(data, null, 2)}`, 'success');
+                } else {
+                    showResult(`❌ Login failed!\nStatus: ${response.status}\nResponse: ${JSON.stringify(data, null, 2)}`, 'error');
+                }
+
+            } catch (error) {
+                showResult(`❌ Login error: ${error.message}`, 'error');
+            }
+        }
+
+        async function checkAllUsers() {
+            try {
+                showResult('🔄 Fetching all users from MongoDB...', 'info');
+                
+                const response = await fetch(`${API_BASE}/debug/users`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showResult(`📊 Users in MongoDB Database (${data.count}):\n\n${JSON.stringify(data, null, 2)}`, 'info');
+                } else {
+                    showResult(`❌ Failed to fetch users!\nStatus: ${response.status}\nResponse: ${JSON.stringify(data, null, 2)}`, 'error');
+                }
+
+            } catch (error) {
+                showResult(`❌ Error fetching users: ${error.message}`, 'error');
+            }
+        }
+
+        async function testActualLoginPage() {
+            try {
+                showResult('🔄 Testing login page JavaScript functionality...', 'info');
+                
+                // Simulate the same logic as in login.html
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                if (!username || !password) {
+                    showResult('❌ Please fill in username and password first', 'error');
+                    return;
+                }
+
+                // This is exactly what login.html does
+                const loginData = {
+                    username: username,
+                    password: password
+                };
+
+                console.log('Testing login with data:', { username: loginData.username, password: '[HIDDEN]' });
+
+                const response = await fetch('http://localhost:5000/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(loginData),
+                });
+
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showResult(`✅ Login page functionality working!\n\nThis is exactly what happens in login.html:\n1. Form data collected ✅\n2. API call made ✅\n3. Response received ✅\n4. Token generated ✅\n\nResponse: ${JSON.stringify(data, null, 2)}`, 'success');
+                    
+                    // Store session data like login.html does
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('userData', JSON.stringify(data.user));
+                    
+                } else {
+                    showResult(`❌ Login page would show error:\n${data.message || 'Login failed'}\n\nFull response: ${JSON.stringify(data, null, 2)}`, 'error');
+                }
+
+            } catch (error) {
+                showResult(`❌ Login page would show network error: ${error.message}`, 'error');
+            }
+        }
+
+        // Auto-check server status on page load
+        window.addEventListener('load', async () => {
+            await testServerConnection();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Interview Practice - CodePrep Pro</title>
+    <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="style/hr.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CodePrep Pro</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="aptitude.html">Aptitude</a></li>
+                    <li><a href="coding.html">Coding</a></li>
+                    <li><a href="hr.html" class="active">HR Interviews</a></li>
+                    <li><a href="roadmap.html">Roadmaps</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="amcat.html">Secure Test</a></li>
+                </ul>
+            </nav>
+            
+        </div>
+    </header>
+
+    <section class="hr-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>HR Interview Practice</h1>
+                <p>Master behavioral interviews with AI-powered practice sessions, voice recording, and personalized feedback</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">HR Questions</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Companies</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hr-modes">
+        <div class="container">
+            <h2 class="section-title">Choose Your Practice Mode</h2>
+            <div class="modes-grid">
+                <div class="mode-card" data-mode="quick">
+                    <div class="mode-icon">⚡</div>
+                    <h3>Quick Practice</h3>
+                    <p>Practice 5-10 random HR questions with instant feedback</p>
+                    <div class="mode-features">
+                        <span class="feature">✓ 5-10 Questions</span>
+                        <span class="feature">✓ Instant Feedback</span>
+                        <span class="feature">✓ 10-15 mins</span>
+                    </div>
+                    <button class="btn btn-primary mode-btn">Start Quick Practice</button>
+                </div>
+
+                <div class="mode-card featured" data-mode="mock">
+                    <div class="mode-badge">Most Popular</div>
+                    <div class="mode-icon">🎤</div>
+                    <h3>Mock Interview</h3>
+                    <p>Full-length mock interview with voice recording and detailed analysis</p>
+                    <div class="mode-features">
+                        <span class="feature">✓ 15-20 Questions</span>
+                        <span class="feature">✓ Voice Recording</span>
+                        <span class="feature">✓ Detailed Analysis</span>
+                        <span class="feature">✓ 30-45 mins</span>
+                    </div>
+                    <button class="btn btn-primary mode-btn">Start Mock Interview</button>
+                </div>
+
+                <div class="mode-card" data-mode="company">
+                    <div class="mode-icon">🏢</div>
+                    <h3>Company Specific</h3>
+                    <p>Practice questions tailored for specific companies and roles</p>
+                    <div class="mode-features">
+                        <span class="feature">✓ Company Focus</span>
+                        <span class="feature">✓ Role-based</span>
+                        <span class="feature">✓ Real Questions</span>
+                    </div>
+                    <button class="btn btn-primary mode-btn">Choose Company</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="company-selection" id="company-selection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Select Target Company</h2>
+            <div class="companies-grid">
+                <div class="company-card" data-company="google">
+                    <img src="https://via.placeholder.com/60x60/4285f4/ffffff?text=G" alt="Google" class="company-logo">
+                    <h4>Google</h4>
+                    <p>45 Questions</p>
+                </div>
+                <div class="company-card" data-company="amazon">
+                    <img src="https://via.placeholder.com/60x60/ff9900/ffffff?text=A" alt="Amazon" class="company-logo">
+                    <h4>Amazon</h4>
+                    <p>52 Questions</p>
+                </div>
+                <div class="company-card" data-company="microsoft">
+                    <img src="https://via.placeholder.com/60x60/00a1f1/ffffff?text=M" alt="Microsoft" class="company-logo">
+                    <h4>Microsoft</h4>
+                    <p>38 Questions</p>
+                </div>
+                <div class="company-card" data-company="tcs">
+                    <img src="https://via.placeholder.com/60x60/004c8c/ffffff?text=T" alt="TCS" class="company-logo">
+                    <h4>TCS</h4>
+                    <p>65 Questions</p>
+                </div>
+                <div class="company-card" data-company="infosys">
+                    <img src="https://via.placeholder.com/60x60/007cc3/ffffff?text=I" alt="Infosys" class="company-logo">
+                    <h4>Infosys</h4>
+                    <p>48 Questions</p>
+                </div>
+                <div class="company-card" data-company="wipro">
+                    <img src="https://via.placeholder.com/60x60/f16421/ffffff?text=W" alt="Wipro" class="company-logo">
+                    <h4>Wipro</h4>
+                    <p>42 Questions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="interview-simulator" id="interview-simulator" style="display: none;">
+        <div class="container">
+            <div class="simulator-header">
+                <div class="interview-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%"></div>
+                    </div>
+                    <span class="progress-text">Question 1 of 5</span>
+                </div>
+                <div class="interview-timer">
+                    <div class="timer-icon">⏱️</div>
+                    <span class="timer-text">05:30</span>
+                </div>
+            </div>
+
+            <div class="simulator-content">
+                <div class="interviewer-section">
+                    <div class="interviewer-avatar">
+                        <img src="https://via.placeholder.com/80x80/667eea/ffffff?text=HR" alt="HR Interviewer">
+                    </div>
+                    <div class="interviewer-info">
+                        <h3>Sarah Johnson</h3>
+                        <p>Senior HR Manager</p>
+                    </div>
+                </div>
+
+                <div class="question-section">
+                    <div class="question-card">
+                        <h3>Interview Question</h3>
+                        <p id="current-question">Tell me about yourself and why you're interested in this position.</p>
+                        <div class="question-meta">
+                            <span class="question-type">Behavioral</span>
+                            <span class="question-difficulty">Easy</span>
+                        </div>
+                    </div>
+
+                    <div class="answer-section">
+                        <div class="answer-options">
+                            <button class="answer-btn" id="voice-btn">
+                                <span class="btn-icon">🎤</span>
+                                <span class="btn-text">Voice Answer</span>
+                            </button>
+                            <button class="answer-btn" id="text-btn">
+                                <span class="btn-icon">📝</span>
+                                <span class="btn-text">Text Answer</span>
+                            </button>
+                        </div>
+
+                        <div class="voice-recorder" id="voice-recorder" style="display: none;">
+                            <div class="recorder-controls">
+                                <button class="record-btn" id="record-btn">
+                                    <span class="record-icon">🎤</span>
+                                    <span class="record-text">Start Recording</span>
+                                </button>
+                                <div class="recording-status" id="recording-status">
+                                    <div class="recording-indicator"></div>
+                                    <span>Recording... 00:15</span>
+                                </div>
+                            </div>
+                            <div class="voice-feedback">
+                                <p>💡 <strong>Tip:</strong> Take a moment to think, then speak clearly and confidently. Aim for 1-2 minutes.</p>
+                            </div>
+                        </div>
+
+                        <div class="text-answer" id="text-answer" style="display: none;">
+                            <textarea placeholder="Type your answer here..." rows="6"></textarea>
+                            <div class="answer-feedback">
+                                <p>💡 <strong>Tip:</strong> Structure your answer with specific examples and quantify your achievements when possible.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-actions">
+                        <button class="btn btn-secondary" id="hint-btn">💡 Get Hint</button>
+                        <button class="btn btn-secondary" id="skip-btn">Skip Question</button>
+                        <button class="btn btn-primary" id="next-btn">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="interview-results" id="interview-results" style="display: none;">
+        <div class="container">
+            <div class="results-header">
+                <h2>Interview Complete! 🎉</h2>
+                <p>Here's your detailed performance analysis</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card overall-score">
+                    <h3>Overall Score</h3>
+                    <div class="score-circle">
+                        <div class="score-text">85%</div>
+                    </div>
+                    <p class="score-label">Excellent Performance</p>
+                </div>
+
+                <div class="result-card performance-metrics">
+                    <h3>Performance Metrics</h3>
+                    <div class="metrics-list">
+                        <div class="metric">
+                            <span class="metric-label">Response Time</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 80%"></div>
+                            </div>
+                            <span class="metric-value">Good</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Clarity</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 90%"></div>
+                            </div>
+                            <span class="metric-value">Excellent</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Structure</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="metric-value">Good</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card question-breakdown">
+                    <h3>Question Breakdown</h3>
+                    <div class="question-results">
+                        <div class="question-result">
+                            <span class="question-text">Tell me about yourself</span>
+                            <span class="question-score excellent">95%</span>
+                        </div>
+                        <div class="question-result">
+                            <span class="question-text">Why do you want this job?</span>
+                            <span class="question-score good">82%</span>
+                        </div>
+                        <div class="question-result">
+                            <span class="question-text">Describe a challenge you faced</span>
+                            <span class="question-score good">78%</span>
+                        </div>
+                        <div class="question-result">
+                            <span class="question-text">Where do you see yourself in 5 years?</span>
+                            <span class="question-score excellent">90%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card feedback-section">
+                    <h3>Detailed Feedback</h3>
+                    <div class="feedback-content">
+                        <div class="feedback-item positive">
+                            <div class="feedback-icon">✅</div>
+                            <div class="feedback-text">
+                                <strong>Strengths:</strong>
+                                <p>Clear communication, good examples, confident delivery</p>
+                            </div>
+                        </div>
+                        <div class="feedback-item improvement">
+                            <div class="feedback-icon">💡</div>
+                            <div class="feedback-text">
+                                <strong>Areas for Improvement:</strong>
+                                <p>Add more specific metrics and quantify achievements</p>
+                            </div>
+                        </div>
+                        <div class="feedback-item tips">
+                            <div class="feedback-icon">🎯</div>
+                            <div class="feedback-text">
+                                <strong>Tips for Next Time:</strong>
+                                <p>Practice the STAR method for behavioral questions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn btn-primary" id="retake-btn">Retake Interview</button>
+                <button class="btn btn-secondary" id="download-report-btn">Download Report</button>
+                <button class="btn btn-secondary" id="share-results-btn">Share Results</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="hr-resources">
+        <div class="container">
+            <h2 class="section-title">Interview Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">📚</div>
+                    <h4>Common HR Questions</h4>
+                    <p>Comprehensive list of frequently asked HR questions with sample answers</p>
+                    <a href="#" class="resource-link">View Questions</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🎯</div>
+                    <h4>STAR Method Guide</h4>
+                    <p>Master the Situation, Task, Action, Result framework for behavioral interviews</p>
+                    <a href="#" class="resource-link">Learn STAR</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">💼</div>
+                    <h4>Company Research</h4>
+                    <p>Research templates and guides for different companies and industries</p>
+                    <a href="#" class="resource-link">Research Tips</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🎤</div>
+                    <h4>Interview Tips</h4>
+                    <p>Expert advice on body language, communication, and interview etiquette</p>
+                    <a href="#" class="resource-link">Get Tips</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="aptitude.html">Practice Questions</a></li>
+                    <li><a href="coding.html">Code Compiler</a></li>
+                    <li><a href="hr.html">Mock Interviews</a></li>
+                    <li><a href="dashboard.html">Progress Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodePrep Pro. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/hr.js"></script>
+</body>
+</html>

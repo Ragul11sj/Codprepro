@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - CodePrep Pro</title>
+    <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="style/leaderboard.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CodePrep Pro</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="aptitude.html">Aptitude</a></li>
+                    <li><a href="coding.html">Coding</a></li>
+                    <li><a href="hr.html">HR Interviews</a></li>
+                    <li><a href="roadmap.html">Roadmaps</a></li>
+                    <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="amcat.html">Secure Test</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="leaderboard-hero">
+        <div class="container">
+            <h1 class="hero-title">🏆 Global Leaderboard</h1>
+            <p class="hero-subtitle">Compete with developers worldwide and climb the rankings!</p>
+            
+            <div class="leaderboard-stats">
+                <div class="stat-card">
+                    <div class="stat-number">50,247</div>
+                    <div class="stat-label">Active Competitors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1,432</div>
+                    <div class="stat-label">Daily Submissions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="leaderboard-filters">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="overall">Overall</button>
+                <button class="filter-tab" data-filter="weekly">This Week</button>
+                <button class="filter-tab" data-filter="monthly">This Month</button>
+                <button class="filter-tab" data-filter="friends">Friends</button>
+            </div>
+            
+            <div class="filter-options">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="coding">Coding Problems</option>
+                    <option value="aptitude">Aptitude Tests</option>
+                    <option value="hr">HR Interviews</option>
+                </select>
+                
+                <select class="filter-select" id="difficultyFilter">
+                    <option value="all">All Difficulties</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+                
+                <div class="search-box">
+                    <input type="text" placeholder="Search users..." id="userSearch">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="top-performers">
+        <div class="container">
+            <h2 class="section-title">🥇 Top Performers</h2>
+            
+            <div class="podium">
+                <div class="podium-place second">
+                    <div class="place-number">2</div>
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b602?w=100&h=100&fit=crop&crop=face" alt="Sarah Chen">
+                    </div>
+                    <h3>Sarah Chen</h3>
+                    <p class="user-title">Full Stack Developer</p>
+                    <div class="score">4,892 pts</div>
+                    <div class="badges">
+                        <span class="badge gold">🏆 Problem Solver</span>
+                        <span class="badge silver">⚡ Speed Demon</span>
+                    </div>
+                </div>
+                
+                <div class="podium-place first">
+                    <div class="crown">👑</div>
+                    <div class="place-number">1</div>
+                    <div class="user-avatar champion">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Alex Rodriguez">
+                    </div>
+                    <h3>Alex Rodriguez</h3>
+                    <p class="user-title">Senior Software Engineer</p>
+                    <div class="score">5,247 pts</div>
+                    <div class="badges">
+                        <span class="badge gold">👑 Champion</span>
+                        <span class="badge gold">🔥 Streak Master</span>
+                        <span class="badge silver">🎯 Accuracy King</span>
+                    </div>
+                </div>
+                
+                <div class="podium-place third">
+                    <div class="place-number">3</div>
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Raj Patel">
+                    </div>
+                    <h3>Raj Patel</h3>
+                    <p class="user-title">Data Scientist</p>
+                    <div class="score">4,651 pts</div>
+                    <div class="badges">
+                        <span class="badge bronze">📈 Rising Star</span>
+                        <span class="badge silver">🧠 Logic Master</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="leaderboard-table-section">
+        <div class="container">
+            <div class="leaderboard-card">
+                <div class="card-header">
+                    <h3>Rankings</h3>
+                    <div class="view-options">
+                        <button class="view-btn active" data-view="table">📊 Table View</button>
+                        <button class="view-btn" data-view="cards">🃏 Card View</button>
+                    </div>
+                </div>
+                
+                <div class="leaderboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>User</th>
+                                <th>Score</th>
+                                <th>Problems Solved</th>
+                                <th>Accuracy</th>
+                                <th>Streak</th>
+                                <th>Level</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardData">
+                            <tr class="user-row highlight">
+                                <td class="rank">4</td>
+                                <td class="user-info">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face" alt="User">
+                                    <div>
+                                        <strong>Emma Watson</strong>
+                                        <span>Frontend Developer</span>
+                                    </div>
+                                </td>
+                                <td class="score">4,125</td>
+                                <td class="problems">387</td>
+                                <td class="accuracy">94.2%</td>
+                                <td class="streak">🔥 23</td>
+                                <td class="level">
+                                    <span class="level-badge expert">Expert</span>
+                                </td>
+                            </tr>
+                            
+                            <tr class="user-row">
+                                <td class="rank">5</td>
+                                <td class="user-info">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop&crop=face" alt="User">
+                                    <div>
+                                        <strong>Michael Johnson</strong>
+                                        <span>Backend Developer</span>
+                                    </div>
+                                </td>
+                                <td class="score">3,892</td>
+                                <td class="problems">356</td>
+                                <td class="accuracy">91.8%</td>
+                                <td class="streak">🔥 15</td>
+                                <td class="level">
+                                    <span class="level-badge advanced">Advanced</span>
+                                </td>
+                            </tr>
+                            
+                            <tr class="user-row">
+                                <td class="rank">6</td>
+                                <td class="user-info">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop&crop=face" alt="User">
+                                    <div>
+                                        <strong>Lisa Zhang</strong>
+                                        <span>Mobile Developer</span>
+                                    </div>
+                                </td>
+                                <td class="score">3,756</td>
+                                <td class="problems">342</td>
+                                <td class="accuracy">89.5%</td>
+                                <td class="streak">🔥 31</td>
+                                <td class="level">
+                                    <span class="level-badge advanced">Advanced</span>
+                                </td>
+                            </tr>
+                            
+                            <tr class="user-row">
+                                <td class="rank">7</td>
+                                <td class="user-info">
+                                    <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=40&h=40&fit=crop&crop=face" alt="User">
+                                    <div>
+                                        <strong>David Kim</strong>
+                                        <span>DevOps Engineer</span>
+                                    </div>
+                                </td>
+                                <td class="score">3,621</td>
+                                <td class="problems">298</td>
+                                <td class="accuracy">92.7%</td>
+                                <td class="streak">🔥 8</td>
+                                <td class="level">
+                                    <span class="level-badge advanced">Advanced</span>
+                                </td>
+                            </tr>
+                            
+                            <tr class="user-row">
+                                <td class="rank">8</td>
+                                <td class="user-info">
+                                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=40&h=40&fit=crop&crop=face" alt="User">
+                                    <div>
+                                        <strong>Maria Garcia</strong>
+                                        <span>QA Engineer</span>
+                                    </div>
+                                </td>
+                                <td class="score">3,445</td>
+                                <td class="problems">289</td>
+                                <td class="accuracy">88.1%</td>
+                                <td class="streak">🔥 12</td>
+                                <td class="level">
+                                    <span class="level-badge intermediate">Intermediate</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination">
+                    <button class="page-btn" disabled>« Previous</button>
+                    <span class="page-info">Page 1 of 1,247</span>
+                    <button class="page-btn">Next »</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="achievements-section">
+        <div class="container">
+            <h2 class="section-title">🏅 Recent Achievements</h2>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-icon">🎯</div>
+                    <h4>Perfect Score!</h4>
+                    <p><strong>Sarah Chen</strong> achieved 100% accuracy on Hard difficulty problems</p>
+                    <span class="time">2 hours ago</span>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">⚡</div>
+                    <h4>Speed Runner</h4>
+                    <p><strong>Alex Rodriguez</strong> solved 50 problems in record time</p>
+                    <span class="time">5 hours ago</span>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">🔥</div>
+                    <h4>100 Day Streak</h4>
+                    <p><strong>Lisa Zhang</strong> maintained daily practice for 100 consecutive days</p>
+                    <span class="time">1 day ago</span>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-icon">🚀</div>
+                    <h4>Level Up!</h4>
+                    <p><strong>Raj Patel</strong> reached Expert level in Data Structures</p>
+                    <span class="time">2 days ago</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="aptitude.html">Practice Questions</a></li>
+                    <li><a href="coding.html">Code Compiler</a></li>
+                    <li><a href="hr.html">Mock Interviews</a></li>
+                    <li><a href="dashboard.html">Progress Dashboard</a></li>
+                    <li><a href="roadmap.html">Learning Roadmaps</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Companies</h4>
+                <ul>
+                    <li><a href="#">Google Questions</a></li>
+                    <li><a href="#">Amazon Prep</a></li>
+                    <li><a href="#">Microsoft Practice</a></li>
+                    <li><a href="#">TCS Questions</a></li>
+                    <li><a href="#">Infosys Prep</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <ul>
+                    <li><a href="#">Daily Challenges</a></li>
+                    <li><a href="#">HR Simulator</a></li>
+                    <li><a href="leaderboard.html">Leaderboards</a></li>
+                    <li><a href="#">PDF Export</a></li>
+                    <li><a href="#">Bookmarks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Bug Reports</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodePrep Pro. All rights reserved. Built with 🔥 for interview success.</p>
+        </div>
+    </footer>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter tabs functionality
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    // Add filtering logic here
+                });
+            });
+
+            // View options functionality
+            const viewBtns = document.querySelectorAll('.view-btn');
+            viewBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    viewBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    // Add view switching logic here
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.getElementById('userSearch');
+            searchInput.addEventListener('input', function() {
+                // Add search filtering logic here
+                console.log('Searching for:', this.value);
+            });
+
+            // Filter selects functionality
+            const categoryFilter = document.getElementById('categoryFilter');
+            const difficultyFilter = document.getElementById('difficultyFilter');
+            
+            [categoryFilter, difficultyFilter].forEach(select => {
+                select.addEventListener('change', function() {
+                    // Add filtering logic here
+                    console.log('Filter changed:', this.id, this.value);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

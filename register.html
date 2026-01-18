@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - CodePrep Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #e53e3e;
+            background: #fed7d7;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .register-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .register-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .register-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-footer {
+            text-align: center;
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .auth-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 30px 25px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="header">
+            <a href="index.html" class="logo">CodePrep Pro</a>
+            <h1 class="title">Create Account</h1>
+            <p class="subtitle">Join thousands preparing for their dream job</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            Registration successful! Redirecting to dashboard...
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" name="username" class="form-input" 
+                       placeholder="Choose a unique username" required>
+                <div class="error-message" id="usernameError">Username is required</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" name="email" class="form-input" 
+                       placeholder="Enter your email" required>
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-input" 
+                       placeholder="Create a strong password" required>
+                <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" 
+                       placeholder="Confirm your password" required>
+                <div class="error-message" id="confirmPasswordError">Passwords do not match</div>
+            </div>
+
+            <button type="submit" class="register-button" id="registerButton">
+                Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? 
+            <a href="login.html">Sign In</a>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+
+        class RegistrationHandler {
+            constructor() {
+                this.form = document.getElementById('registerForm');
+                this.usernameInput = document.getElementById('username');
+                this.emailInput = document.getElementById('email');
+                this.passwordInput = document.getElementById('password');
+                this.confirmPasswordInput = document.getElementById('confirmPassword');
+                this.registerButton = document.getElementById('registerButton');
+                this.successMessage = document.getElementById('successMessage');
+                
+                this.setupEventListeners();
+            }
+
+            setupEventListeners() {
+                this.form.addEventListener('submit', this.handleSubmit.bind(this));
+            }
+
+            showError(fieldName, message) {
+                const input = document.getElementById(fieldName);
+                const errorDiv = document.getElementById(fieldName + 'Error');
+                
+                input.classList.add('error');
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+            }
+
+            hideError(fieldName) {
+                const input = document.getElementById(fieldName);
+                const errorDiv = document.getElementById(fieldName + 'Error');
+                
+                input.classList.remove('error');
+                errorDiv.style.display = 'none';
+            }
+
+            showSuccess(message) {
+                this.successMessage.textContent = message;
+                this.successMessage.style.display = 'block';
+            }
+
+            setLoading(isLoading) {
+                this.registerButton.disabled = isLoading;
+                this.registerButton.textContent = isLoading ? 'Creating Account...' : 'Create Account';
+            }
+
+            validateForm() {
+                let isValid = true;
+                
+                // Clear previous errors
+                ['username', 'email', 'password', 'confirmPassword'].forEach(field => {
+                    this.hideError(field);
+                });
+
+                // Validate username
+                if (!this.usernameInput.value.trim()) {
+                    this.showError('username', 'Username is required');
+                    isValid = false;
+                } else if (this.usernameInput.value.trim().length < 3) {
+                    this.showError('username', 'Username must be at least 3 characters');
+                    isValid = false;
+                }
+
+                // Validate email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!this.emailInput.value.trim()) {
+                    this.showError('email', 'Email is required');
+                    isValid = false;
+                } else if (!emailRegex.test(this.emailInput.value.trim())) {
+                    this.showError('email', 'Please enter a valid email address');
+                    isValid = false;
+                }
+
+                // Validate password
+                if (!this.passwordInput.value) {
+                    this.showError('password', 'Password is required');
+                    isValid = false;
+                } else if (this.passwordInput.value.length < 6) {
+                    this.showError('password', 'Password must be at least 6 characters');
+                    isValid = false;
+                }
+
+                // Validate password confirmation
+                if (!this.confirmPasswordInput.value) {
+                    this.showError('confirmPassword', 'Please confirm your password');
+                    isValid = false;
+                } else if (this.passwordInput.value !== this.confirmPasswordInput.value) {
+                    this.showError('confirmPassword', 'Passwords do not match');
+                    isValid = false;
+                }
+
+                return isValid;
+            }
+
+            async handleSubmit(e) {
+                e.preventDefault();
+                
+                if (!this.validateForm()) {
+                    return;
+                }
+
+                this.setLoading(true);
+
+                try {
+                    const userData = {
+                        username: this.usernameInput.value.trim(),
+                        email: this.emailInput.value.trim(),
+                        password: this.passwordInput.value
+                    };
+
+                    console.log('Registering user:', { ...userData, password: '[HIDDEN]' });
+
+                    const response = await fetch(`${API_BASE_URL}/register`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(userData),
+                    });
+
+                    const data = await response.json();
+                    
+                    if (response.ok && data.success) {
+                        // Store user session data
+                        localStorage.setItem('authToken', data.token);
+                        localStorage.setItem('userData', JSON.stringify(data.user));
+                        
+                        this.showSuccess('Account created successfully! Redirecting...');
+                        
+                        // Redirect to dashboard after 2 seconds
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 2000);
+                        
+                    } else {
+                        // Handle specific errors
+                        if (data.message && data.message.toLowerCase().includes('username')) {
+                            this.showError('username', data.message);
+                        } else if (data.message && data.message.toLowerCase().includes('email')) {
+                            this.showError('email', data.message);
+                        } else {
+                            this.showError('username', data.message || 'Registration failed');
+                        }
+                    }
+
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    this.showError('username', 'Network error. Please try again.');
+                } finally {
+                    this.setLoading(false);
+                }
+            }
+        }
+
+        // Initialize registration handler when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new RegistrationHandler();
+        });
+    </script>
+</body>
+</html>

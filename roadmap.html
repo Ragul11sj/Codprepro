@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Roadmaps - CodePrep Pro</title>
+    <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="style/roadmap.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CodePrep Pro</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="aptitude.html">Aptitude</a></li>
+                    <li><a href="coding.html">Coding</a></li>
+                    <li><a href="hr.html">HR Interviews</a></li>
+                    <li><a href="roadmap.html" class="active">Roadmaps</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="amcat.html">Secure Test</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <section class="roadmap-hero">
+        <div class="container">
+            <h1>📍 Learning Roadmaps</h1>
+            <p>Structured learning paths designed to help you master technical interviews step by step</p>
+            
+            <div class="roadmap-stats" id="roadmapStats">
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Core Subjects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Topics Covered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Practice Questions</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="roadmap-selection">
+        <div class="container">
+            <div class="roadmap-grid" id="roadmapGrid">
+                <!-- Roadmap cards will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <section class="roadmap-details" id="roadmap-content">
+        <div class="container">
+            <div class="roadmap-header-section">
+                <button class="back-btn" onclick="hideRoadmapDetails()">← Back to Roadmaps</button>
+                <h2 id="roadmap-title">Data Structures & Algorithms</h2>
+                <p id="roadmap-description">Complete learning path for mastering DSA concepts</p>
+            </div>
+
+            <div class="roadmap-timeline" id="roadmapTimeline">
+                <!-- Timeline will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <section class="roadmap-features">
+        <div class="container">
+            <h2 class="section-title">🚀 Roadmap Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <h4>Progress Tracking</h4>
+                    <p>Monitor your learning progress with detailed analytics and completion percentages</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Adaptive Learning</h4>
+                    <p>Personalized difficulty adjustment based on your performance and learning speed</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⏰</div>
+                    <h4>Time Management</h4>
+                    <p>Estimated completion times and daily study recommendations to stay on track</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏆</div>
+                    <h4>Achievement System</h4>
+                    <p>Earn badges and certificates as you complete milestones in your learning journey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="aptitude.html">Practice Questions</a></li>
+                    <li><a href="coding.html">Code Compiler</a></li>
+                    <li><a href="hr.html">Mock Interviews</a></li>
+                    <li><a href="dashboard.html">Progress Dashboard</a></li>
+                    <li><a href="roadmap.html">Learning Roadmaps</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Companies</h4>
+                <ul>
+                    <li><a href="#">Google Questions</a></li>
+                    <li><a href="#">Amazon Prep</a></li>
+                    <li><a href="#">Microsoft Practice</a></li>
+                    <li><a href="#">TCS Questions</a></li>
+                    <li><a href="#">Infosys Prep</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <ul>
+                    <li><a href="#">Daily Challenges</a></li>
+                    <li><a href="#">HR Simulator</a></li>
+                    <li><a href="leaderboard.html">Leaderboards</a></li>
+                    <li><a href="#">PDF Export</a></li>
+                    <li><a href="#">Bookmarks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Bug Reports</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodePrep Pro. All rights reserved. Built with 🔥 for interview success.</p>
+        </div>
+    </footer>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:3000/api'; // Change this to your backend URL
+
+        // MongoDB Roadmap Management Class
+        class MongoDBRoadmaps {
+            constructor(baseUrl) {
+                this.baseUrl = baseUrl;
+                this.currentUser = this.getCurrentUser();
+            }
+
+            // Get current user from session
+            getCurrentUser() {
+                const rememberUser = localStorage.getItem('rememberUser') === 'true';
+                if (rememberUser) {
+                    return JSON.parse(localStorage.getItem('userSession') || 'null');
+                }
+                return JSON.parse(sessionStorage.getItem('userSession') || 'null');
+            }
+
+            // Get authentication headers
+            getAuthHeaders() {
+                if (this.currentUser && this.currentUser.token) {
+                    return {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${this.currentUser.token}`
+                    };
+                }
+                return {
+                    'Content-Type': 'application/json'
+                };
+            }
+
+            // Fetch all roadmaps with user progress
+            async fetchRoadmaps() {
+                try {
+                    const response = await fetch(`${this.baseUrl}/roadmaps`, {
+                        method: 'GET',
+                        headers: this.getAuthHeaders(),
+                        credentials: 'include'
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    // Check if it's a network error
+                    if (error instanceof TypeError && error.message.includes('fetch')) {
+                        throw new Error('Backend server is not running or unreachable');
+                    }
+                    console.error('Error fetching roadmaps:', error);
+                    throw error;
+                }
+            }
+
+            // Fetch specific roadmap details with user progress
+            async fetchRoadmapDetails(roadmapId) {
+                try {
+                    const response = await fetch(`${this.baseUrl}/roadmaps/${roadmapId}`, {
+                        method: 'GET',
+                        headers: this.getAuthHeaders(),
+                        credentials: 'include'
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch roadmap details');
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    console.error('Error fetching roadmap details:', error);
+                    throw error;
+                }
+            }
+
+            // Update user progress for a topic
+            async updateProgress(roadmapId, topicId, status) {
+                if (!this.currentUser) {
+                    throw new Error('User not authenticated');
+                }
+
+                try {
+                    const response = await fetch(`${this.baseUrl}/roadmaps/${roadmapId}/progress`, {
+                        method: 'PUT',
+                        headers: this.getAuthHeaders(),
+                        credentials: 'include',
+                        body: JSON.stringify({
+                            topicId,
+                            status,
+                            completedAt: new Date().toISOString()
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to update progress');
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    console.error('Error updating progress:', error);
+                    throw error;
+                }
+            }
+
+            // Get user statistics
+            async getUserStats() {
+                if (!this.currentUser) {
+                    return null;
+                }
+
+                try {
+                    const response = await fetch(`${this.baseUrl}/roadmaps/stats`, {
+                        method: 'GET',
+                        headers: this.getAuthHeaders(),
+                        credentials: 'include'
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch user stats');
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    console.error('Error fetching user stats:', error);
+                    return null;
+                }
+            }
+
+            // Start a new roadmap
+            async startRoadmap(roadmapId) {
+                if (!this.currentUser) {
+                    throw new Error('User not authenticated');
+                }
+
+                try {
+                    const response = await fetch(`${this.baseUrl}/roadmaps/${roadmapId}/start`, {
+                        method: 'POST',
+                        headers: this.getAuthHeaders(),
+                        credentials: 'include',
+                        body: JSON.stringify({
+                            startedAt: new Date().toISOString()
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to start roadmap');
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    console.error('Error starting roadmap:', error);
+                    throw error;
+                }
+            }
+        }
+
+        // Initialize MongoDB Roadmaps
+        const roadmapsAPI = new MongoDBRoadmaps(API_BASE_URL);
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            await initializePage();
+            await loadRoadmaps();
+            setupEventListeners();
+        });
+
+        async function initializePage() {
+            // Update auth buttons based on user session
+            const currentUser = roadmapsAPI.getCurrentUser();
+            const authButtons = document.getElementById('authButtons');
+            
+            if (currentUser) {
+                authButtons.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span style="color: white;">Welcome, ${currentUser.name || currentUser.email}</span>
+                        <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                    </div>
+                `;
+                
+                // Load user stats
+                try {
+                    const stats = await roadmapsAPI.getUserStats();
+                    if (stats) {
+                        updateStatsDisplay(stats);
+                    }
+                } catch (error) {
+                    console.warn('Could not load user stats (offline mode):', error.message);
+                    // Continue without stats - they'll show default values
+                }
+            }
+        }
+
+        async function loadRoadmaps() {
+            // Show loading state
+            const roadmapGrid = document.getElementById('roadmapGrid');
+            roadmapGrid.innerHTML = '<div style="text-align: center; padding: 50px; color: #666;">Loading roadmaps...</div>';
+            
+            try {
+                const roadmapsData = await roadmapsAPI.fetchRoadmaps();
+                renderRoadmaps(roadmapsData.roadmaps || getDefaultRoadmaps());
+            } catch (error) {
+                console.warn('API not available, using offline mode:', error.message);
+                // Fallback to default roadmaps if API fails
+                renderRoadmaps(getDefaultRoadmaps());
+                
+                // Show offline mode indicator
+                showOfflineModeNotice();
+            }
+        }
+
+        function getDefaultRoadmaps() {
+            return [
+                {
+                    id: 'dsa',
+                    title: 'Data Structures & Algorithms',
+                    icon: '🧮',
+                    difficulty: 'Advanced',
+                    description: 'Master the fundamentals of DSA with comprehensive coverage of arrays, trees, graphs, dynamic programming, and advanced algorithms.',
+                    topics: 45,
+                    duration: '8-12 Weeks',
+                    problems: '200+ Problems',
+                    progress: 65,
+                    started: true
+                },
+                {
+                    id: 'dbms',
+                    title: 'Database Management Systems',
+                    icon: '🗄️',
+                    difficulty: 'Intermediate',
+                    description: 'Learn database concepts, SQL queries, normalization, transactions, indexing, and modern database technologies.',
+                    topics: 32,
+                    duration: '6-8 Weeks',
+                    problems: '120+ Problems',
+                    progress: 40,
+                    started: true
+                },
+                {
+                    id: 'os',
+                    title: 'Operating Systems',
+                    icon: '💻',
+                    difficulty: 'Intermediate',
+                    description: 'Understand OS concepts including processes, threads, memory management, file systems, and synchronization.',
+                    topics: 38,
+                    duration: '5-7 Weeks',
+                    problems: '100+ Problems',
+                    progress: 20,
+                    started: false
+                },
+                {
+                    id: 'networking',
+                    title: 'Computer Networks',
+                    icon: '🌐',
+                    difficulty: 'Beginner',
+                    description: 'Learn networking fundamentals, protocols, OSI model, TCP/IP, routing, and network security concepts.',
+                    topics: 35,
+                    duration: '4-6 Weeks',
+                    problems: '80+ Problems',
+                    progress: 10,
+                    started: false
+                }
+            ];
+        }
+
+        function renderRoadmaps(roadmaps) {
+            const roadmapGrid = document.getElementById('roadmapGrid');
+            roadmapGrid.innerHTML = '';
+
+            roadmaps.forEach(roadmap => {
+                const difficultyClass = roadmap.difficulty.toLowerCase();
+                const buttonText = roadmap.progress > 0 ? 'Continue Learning' : 'Start Learning';
+                
+                const roadmapCard = document.createElement('div');
+                roadmapCard.className = 'roadmap-card';
+                roadmapCard.dataset.roadmap = roadmap.id;
+                
+                roadmapCard.innerHTML = `
+                    <div class="roadmap-header">
+                        <div class="roadmap-icon">${roadmap.icon}</div>
+                        <h3>${roadmap.title}</h3>
+                        <div class="difficulty-badge ${difficultyClass}">${roadmap.difficulty}</div>
+                    </div>
+                    <p>${roadmap.description}</p>
+                    <div class="roadmap-meta">
+                        <div class="meta-item">
+                            <span class="meta-icon">📚</span>
+                            <span>${roadmap.topics} Topics</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">⏱️</span>
+                            <span>${roadmap.duration}</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-icon">💪</span>
+                            <span>${roadmap.problems}</span>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${roadmap.progress}%"></div>
+                        </div>
+                        <span class="progress-text">${roadmap.progress}% Complete</span>
+                    </div>
+                    <button class="roadmap-btn" onclick="handleRoadmapClick('${roadmap.id}')">${buttonText}</button>
+                `;
+                
+                roadmapGrid.appendChild(roadmapCard);
+            });
+        }
+
+        async function handleRoadmapClick(roadmapId) {
+            const currentUser = roadmapsAPI.getCurrentUser();
+            
+            if (!currentUser) {
+                // In offline mode, allow viewing roadmaps without login
+                showRoadmapDetails(roadmapId);
+                return;
+            }
+
+            try {
+                // Check if user has started this roadmap
+                const roadmapData = await roadmapsAPI.fetchRoadmapDetails(roadmapId);
+                
+                if (!roadmapData.userProgress) {
+                    // Start the roadmap
+                    await roadmapsAPI.startRoadmap(roadmapId);
+                }
+                
+                showRoadmapDetails(roadmapId, roadmapData);
+            } catch (error) {
+                console.warn('API not available, showing offline roadmap details:', error.message);
+                // Fallback to showing default details
+                showRoadmapDetails(roadmapId);
+            }
+        }
+
+        async function showRoadmapDetails(roadmapId, roadmapData = null) {
+            try {
+                // If roadmapData not provided, try to fetch it or use default
+                if (!roadmapData) {
+                    try {
+                        roadmapData = await roadmapsAPI.fetchRoadmapDetails(roadmapId);
+                    } catch (error) {
+                        console.warn('Using offline roadmap data:', error.message);
+                        roadmapData = getDefaultRoadmapData(roadmapId);
+                    }
+                }
+                
+                const roadmapDetails = document.getElementById('roadmap-content');
+                const roadmapTitle = document.getElementById('roadmap-title');
+                const roadmapDescription = document.getElementById('roadmap-description');
+                const roadmapTimeline = document.getElementById('roadmapTimeline');
+                
+                // Update header
+                roadmapTitle.textContent = roadmapData.title;
+                roadmapDescription.textContent = roadmapData.description;
+                
+                // Render timeline
+                renderTimeline(roadmapData.timeline || [], roadmapData.userProgress || {});
+                
+                // Show roadmap details
+                roadmapDetails.style.display = 'block';
+                roadmapDetails.scrollIntoView({ behavior: 'smooth' });
+            } catch (error) {
+                console.error('Error showing roadmap details:', error);
+                alert('Failed to load roadmap details. Please try again.');
+            }
+        }
+
+        function renderTimeline(timeline, userProgress = {}) {
+            const roadmapTimeline = document.getElementById('roadmapTimeline');
+            roadmapTimeline.innerHTML = '';
+            
+            timeline.forEach((week, index) => {
+                const weekStatus = getWeekStatus(week, userProgress);
+                const timelineItem = document.createElement('div');
+                timelineItem.className = `timeline-item ${weekStatus}`;
+                timelineItem.dataset.week = index + 1;
+                
+                timelineItem.innerHTML = `
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <h4>${week.title}</h4>
+                            <span class="timeline-status">${getStatusIcon(weekStatus)} ${getStatusText(weekStatus)}</span>
+                        </div>
+                        <ul class="topic-list">
+                            ${week.topics.map(topic => `
+                                <li class="topic-item ${getTopicStatus(topic, userProgress)}">
+                                    <span class="topic-icon">${getTopicIcon(getTopicStatus(topic, userProgress))}</span>
+                                    <span class="topic-name">${topic.name}</span>
+                                    <span class="topic-questions">${topic.questions} questions</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        ${renderPracticeButton(weekStatus, week.id)}
+                    </div>
+                `;
+                
+                roadmapTimeline.appendChild(timelineItem);
+            });
+        }
+
+        function showOfflineModeNotice() {
+            const heroSection = document.querySelector('.roadmap-hero .container');
+            const notice = document.createElement('div');
+            
+           
+            heroSection.appendChild(notice);
+        }
+
+        function getDefaultRoadmapData(roadmapId) {
+            const roadmapMap = {
+                'dsa': {
+                    title: 'Data Structures & Algorithms',
+                    description: 'Complete learning path for mastering DSA concepts used in technical interviews',
+                    timeline: [
+                        {
+                            id: 'week-1',
+                            title: 'Week 1-2: Arrays & Strings',
+                            topics: [
+                                { id: 'arrays-basics', name: 'Array Basics & Operations', questions: 15 },
+                                { id: 'two-pointers', name: 'Two Pointers Technique', questions: 12 },
+                                { id: 'strings', name: 'String Manipulation', questions: 18 }
+                            ]
+                        },
+                        {
+                            id: 'week-2',
+                            title: 'Week 3-4: Linked Lists',
+                            topics: [
+                                { id: 'singly-linked', name: 'Singly Linked Lists', questions: 10 },
+                                { id: 'doubly-linked', name: 'Doubly Linked Lists', questions: 8 },
+                                { id: 'circular-linked', name: 'Circular Linked Lists', questions: 6 }
+                            ]
+                        },
+                        {
+                            id: 'week-3',
+                            title: 'Week 5-6: Stacks & Queues',
+                            topics: [
+                                { id: 'stack-impl', name: 'Stack Implementation', questions: 12 },
+                                { id: 'queue-impl', name: 'Queue Implementation', questions: 10 },
+                                { id: 'priority-queue', name: 'Priority Queues', questions: 8 }
+                            ]
+                        },
+                        {
+                            id: 'week-4',
+                            title: 'Week 7-8: Trees & Binary Search',
+                            topics: [
+                                { id: 'binary-trees', name: 'Binary Trees', questions: 15 },
+                                { id: 'bst', name: 'Binary Search Trees', questions: 12 }
+                            ]
+                        }
+                    ]
+                },
+                'dbms': {
+                    title: 'Database Management Systems',
+                    description: 'Comprehensive guide to database concepts, SQL, and database design principles',
+                    timeline: [
+                        {
+                            id: 'week-1',
+                            title: 'Week 1-2: Database Fundamentals',
+                            topics: [
+                                { id: 'db-basics', name: 'Database Basics', questions: 10 },
+                                { id: 'sql-intro', name: 'SQL Introduction', questions: 15 }
+                            ]
+                        }
+                    ]
+                },
+                'os': {
+                    title: 'Operating Systems',
+                    description: 'Learn core OS concepts including processes, memory management, and file systems',
+                    timeline: [
+                        {
+                            id: 'week-1',
+                            title: 'Week 1-2: OS Fundamentals',
+                            topics: [
+                                { id: 'os-basics', name: 'Operating System Basics', questions: 12 },
+                                { id: 'processes', name: 'Processes and Threads', questions: 10 }
+                            ]
+                        }
+                    ]
+                },
+                'networking': {
+                    title: 'Computer Networks',
+                    description: 'Master networking fundamentals, protocols, and network security concepts',
+                    timeline: [
+                        {
+                            id: 'week-1',
+                            title: 'Week 1-2: Network Basics',
+                            topics: [
+                                { id: 'network-intro', name: 'Network Introduction', questions: 8 },
+                                { id: 'osi-model', name: 'OSI Model', questions: 12 }
+                            ]
+                        }
+                    ]
+                }
+            };
+            
+            return roadmapMap[roadmapId] || roadmapMap['dsa'];
+        }
+
+        function getWeekStatus(week, userProgress) {
+            const weekProgress = userProgress[week.id];
+            if (!weekProgress) return 'pending';
+            
+            const completedTopics = week.topics.filter(topic => 
+                weekProgress.topics && weekProgress.topics[topic.id] === 'completed'
+            ).length;
+            
+            if (completedTopics === week.topics.length) return 'completed';
+            if (completedTopics > 0) return 'in-progress';
+            return 'pending';
+        }
+
+        function getTopicStatus(topic, userProgress) {
+            // In offline mode, simulate some progress for demo
+            if (!userProgress || Object.keys(userProgress).length === 0) {
+                const random = Math.random();
+                if (random > 0.7) return 'completed';
+                if (random > 0.4) return 'in-progress';
+                return 'pending';
+            }
+            
+            // Check actual user progress if available
+            for (const weekId in userProgress) {
+                if (userProgress[weekId].topics && userProgress[weekId].topics[topic.id]) {
+                    return userProgress[weekId].topics[topic.id];
+                }
+            }
+            return 'pending';
+        }
+
+        function getStatusIcon(status) {
+            switch (status) {
+                case 'completed': return '✅';
+                case 'in-progress': return '🔄';
+                default: return '⏳';
+            }
+        }
+
+        function getStatusText(status) {
+            switch (status) {
+                case 'completed': return 'Completed';
+                case 'in-progress': return 'In Progress';
+                default: return 'Coming Next';
+            }
+        }
+
+        function getTopicIcon(status) {
+            switch (status) {
+                case 'completed': return '✅';
+                case 'in-progress': return '🔄';
+                default: return '⏳';
+            }
+        }
+
+        function renderPracticeButton(status, weekId) {
+            if (status === 'pending') {
+                return '<button class="practice-btn disabled" disabled>🔒 Locked</button>';
+            }
+            return `<button class="practice-btn" onclick="practiceWeek('${weekId}')">Practice Now</button>`;
+        }
+
+        async function practiceWeek(weekId) {
+            const currentUser = roadmapsAPI.getCurrentUser();
+            
+            if (!currentUser) {
+                const shouldLogin = confirm('Login required for practice tracking. Continue as guest?');
+                if (!shouldLogin) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+            }
+            
+            // Redirect to coding practice with specific week/topic
+            window.location.href = `coding.html?week=${weekId}`;
+        }
+
+        function setupEventListeners() {
+            // Add any additional event listeners here
+        }
+
+        function updateStatsDisplay(stats) {
+            const statsContainer = document.getElementById('roadmapStats');
+            if (stats && statsContainer) {
+                statsContainer.innerHTML = `
+                    <div class="stat-item">
+                        <span class="stat-number">${stats.totalRoadmaps || 4}</span>
+                        <span class="stat-label">Available Roadmaps</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">${stats.completedTopics || 0}</span>
+                        <span class="stat-label">Topics Completed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">${stats.totalQuestionsSolved || 0}</span>
+                        <span class="stat-label">Questions Solved</span>
+                    </div>
+                `;
+            }
+        }
+
+        function hideRoadmapDetails() {
+            document.getElementById('roadmap-content').style.display = 'none';
+            document.querySelector('.roadmap-selection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function logout() {
+            // Clear all session data
+            localStorage.removeItem('userSession');
+            localStorage.removeItem('rememberUser');
+            localStorage.removeItem('userEmail');
+            sessionStorage.removeItem('userSession');
+            
+            // Redirect to login
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

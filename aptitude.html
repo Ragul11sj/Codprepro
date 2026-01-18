@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Practice - CodePrep Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* --- Header Styling --- */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            transition: opacity 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            opacity: 0.8;
+        }
+        /* --- Hero and Title Styling --- */
+        .aptitude-hero {
+            background: #fff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .aptitude-hero h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .categories-container {
+            padding: 40px 0;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        /* --- Card Styling (Matches Screenshot) --- */
+        .category-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+        .category-card h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .category-card p {
+            color: #666;
+            margin-bottom: 15px;
+            min-height: 40px;
+            font-size: 14px;
+        }
+        .category-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .difficulty {
+            font-weight: 600;
+            color: #f59e0b; /* Using a distinct color for difficulty */
+        }
+        .start-practice-btn {
+            padding: 12px 25px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            width: 100%;
+        }
+        .start-practice-btn:hover {
+            opacity: 0.9;
+        }
+        /* --- Footer Styling --- */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #f5f7fa;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section a {
+            color: #d1d5db;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CodePrep Pro</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="aptitude.html" class="active">Aptitude</a></li>
+                    <li><a href="coding.html">Coding</a></li>
+                    <li><a href="hr.html">HR Interviews</a></li>
+                    <li><a href="roadmap.html">Roadmaps</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="amcat.html">Secure Test</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="aptitude-hero">
+        <div class="container">
+            <h2 class="section-title">Practice Categories</h2>
+        </div>
+    </section>
+
+    <section class="aptitude-categories">
+        <div class="container categories-container">
+            <div class="categories-grid" id="categoriesGrid">
+                </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Companies</h4>
+                <ul>
+                    <li><a href="#">Google Questions</a></li>
+                    <li><a href="#">Amazon Prep</a></li>
+                    <li><a href="#">Microsoft Practice</a></li>
+                    <li><a href="#">TCS Questions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodePrep Pro. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        const categoriesData = [
+            { id: 'number-systems', icon: '🔢', title: 'Number Systems', desc: 'Practice problems on HCF, LCM, decimals, fractions, and number theory', count: '150+', difficulty: 'Easy to Hard' },
+            { id: 'algebra', icon: '🧮', title: 'Algebra', desc: 'Linear equations, quadratic equations, inequalities, and algebraic expressions', count: '200+', difficulty: 'Medium to Hard' },
+            { id: 'geometry', icon: '📐', title: 'Geometry', desc: 'Areas, perimeters, volumes, coordinate geometry, and trigonometry', count: '180+', difficulty: 'Easy to Hard' },
+            { id: 'percentage', icon: '📈', title: 'Percentage & Profit Loss', desc: 'Percentage calculations, profit and loss, simple and compound interest', count: '160+', difficulty: 'Easy to Medium' },
+            { id: 'time-work', icon: '⏱️', title: 'Time & Work', desc: 'Time and work problems, pipes and cisterns, time and distance', count: '140+', difficulty: 'Medium to Hard' },
+            { id: 'data-interpretation', icon: '📊', title: 'Data Interpretation', desc: 'Charts, graphs, tables, and data analysis problems', count: '100+', difficulty: 'Medium to Hard' },
+            { id: 'logical-reasoning', icon: '🧩', title: 'Logical Reasoning', desc: 'Puzzles, seating arrangements, blood relations, and logical deduction', count: '220+', difficulty: 'Easy to Hard' },
+            { id: 'verbal-ability', icon: '📝', title: 'Verbal Ability', desc: 'Reading Comprehension, Vocabulary, and Grammar Usage', count: '300+', difficulty: 'Mixed' }
+        ];
+
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = '';
+            categoriesData.forEach(cat => {
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.innerHTML = `
+                    <div class="card-content">
+                        <div class="category-icon">${cat.icon}</div>
+                        <h3>${cat.title}</h3>
+                        <p>${cat.desc}</p>
+                        <div class="category-info">
+                            <span class="question-count">${cat.count} Questions</span>
+                            <span class="difficulty">${cat.difficulty}</span>
+                        </div>
+                    </div>
+                    <button class="start-practice-btn" onclick="startPractice('${cat.id}')">Start Practice</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function startPractice(category) {
+            // Navigate to the new test page with the category ID
+            window.location.href = `aptitude-test.html?category=${category}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCategories);
+    </script>
+</body>
+</html>

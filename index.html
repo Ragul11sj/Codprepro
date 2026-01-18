@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePrep Pro - Complete Interview Preparation Platform</title>
+    <link rel="stylesheet" href="style/main.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CodePrep Pro</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="aptitude.html">Aptitude</a></li>
+                    <li><a href="coding.html">Coding</a></li>
+                    <li><a href="hr.html">HR Interviews</a></li>
+                    <li><a href="roadmap.html">Roadmaps</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="amcat.html">Secure Test</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons" id="authButtons">
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="register.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Complete Interview Preparation Platform</h1>
+            <p>Master coding interviews with our comprehensive platform featuring real-time compiler, AI-powered
+                practice, and personalized learning paths.</p>
+
+            <div class="hero-cta">
+                <a href="dashboard.html" class="btn btn-primary" style="font-size: 1.3rem; padding: 18px 35px;">Start
+                    Practicing</a>
+                <a href="#compiler-demo" class="btn btn-secondary"
+                    style="font-size: 1.3rem; padding: 18px 35px; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);">Watch
+                    Demo</a>
+            </div>
+
+            <div class="hero-stats" id="heroStats">
+                <div class="stat">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Active Users</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">1000+</span>
+                    <span class="stat-label">Questions</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Companies</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="must-add-features">
+        <div class="container">
+            <h2 class="section-title">🔥 Core Features</h2>
+            <p class="section-subtitle">Essential tools and features that make our platform the ultimate interview
+                preparation solution</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🔐</div>
+                        <h3>User Authentication</h3>
+                    </div>
+                    <p>Secure login and registration system with personalized user profiles. Track your progress, save
+                        bookmarks, and access premium features.</p>
+                    <div class="feature-tech">
+                        <span class="tech-badge">MongoDB Auth</span>
+                        <span class="tech-badge">JWT Tokens</span>
+                        <span class="tech-badge">bcrypt</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">💾</div>
+                        <h3>Backend Integration</h3>
+                    </div>
+                    <p>Robust MongoDB database system to store questions, answers, user progress, and bookmarks with
+                        efficient data management.</p>
+                    <div class="feature-tech">
+                        <span class="tech-badge">MongoDB</span>
+                        <span class="tech-badge">Express.js</span>
+                        <span class="tech-badge">Node.js</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Live Code Compiler</h3>
+                    </div>
+                    <p>Execute code in 40+ programming languages with real-time compilation, debugging, and performance
+                        analysis.</p>
+                    <div class="feature-tech">
+                        <span class="tech-badge">Judge0 API</span>
+                        <span class="tech-badge">REST API</span>
+                        <span class="tech-badge">Docker</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Dynamic Question Loading</h3>
+                    </div>
+                    <p>Smart algorithm that serves 15 fresh questions per session with difficulty-based rotation and
+                        progress tracking.</p>
+                    <div class="feature-tech">
+                        <span class="tech-badge">Aggregation Pipeline</span>
+                        <span class="tech-badge">Smart Algorithms</span>
+                        <span class="tech-badge">Progress Tracking</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📥</div>
+                        <h3>Bookmark & PDF Export</h3>
+                    </div>
+                    <p>Save important questions and export them as beautifully formatted PDFs for offline study and
+                        revision.</p>
+                    <div class="feature-tech">
+                        <span class="tech-badge">jsPDF</span>
+                        <span class="tech-badge">MongoDB Storage</span>
+                        <span class="tech-badge">Export API</span>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Smart Recommendations</h3>
+                    </div>
+                    <p>AI-powered question recommendations based on your performance, weak areas, and target companies.
+                    </p>
+                    <div class="feature-tech">
+                        <span class="tech-badge">MongoDB Analytics</span>
+                        <span class="tech-badge">ML Algorithms</span>
+                        <span class="tech-badge">Performance Data</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="user-experience">
+        <div class="container">
+            <h2 class="section-title">📈 Enhanced User Experience</h2>
+            <p class="section-subtitle">Advanced features designed to maximize your learning efficiency and interview
+                success</p>
+
+            <div class="ux-features-grid">
+                <div class="ux-card">
+                    <div class="ux-icon">🏆</div>
+                    <h4>Daily Practice Challenge</h4>
+                    <p>Get a new curated problem every day based on your skill level and target companies. Build
+                        consistency and improve gradually.</p>
+                </div>
+
+                <div class="ux-card">
+                    <div class="ux-icon">📊</div>
+                    <h4>Progress Dashboard</h4>
+                    <p>Comprehensive analytics showing completion percentage, difficulty trends, time spent, and
+                        performance insights.</p>
+                </div>
+
+                <div class="ux-card">
+                    <div class="ux-icon">🗺️</div>
+                    <h4>Interview Prep Roadmaps</h4>
+                    <p>Structured learning paths for DSA, DBMS, Operating Systems, and Computer Networks with milestone
+                        tracking.</p>
+                </div>
+
+                <div class="ux-card">
+                    <div class="ux-icon">🏢</div>
+                    <h4>Company-Wise Questions</h4>
+                    <p>Targeted question sets for specific companies like Google, Amazon, Microsoft, TCS, Infosys, and
+                        more.</p>
+                </div>
+
+                <div class="ux-card">
+                    <div class="ux-icon">🎤</div>
+                    <h4>HR Interview Simulator</h4>
+                    <p>Practice common HR questions with voice recording, AI feedback, and performance analysis.</p>
+                </div>
+
+                <div class="ux-card">
+                    <div class="ux-icon">🥇</div>
+                    <h4>Global Leaderboards</h4>
+                    <p>Compete with peers worldwide, earn badges, and climb rankings to stay motivated and engaged.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="interactive-demo" id="compiler-demo">
+        <div class="container">
+            <h2 class="section-title">Live Code Compiler Demo</h2>
+            <p class="section-subtitle">Experience our powerful online compiler supporting 40+ programming languages</p>
+            <div class="code-editor-demo">
+                <div class="editor-header">
+                    <div class="editor-tabs">
+                        <div class="tab active" data-language="python">Python</div>
+                        <div class="tab" data-language="javascript">JavaScript</div>
+                        <div class="tab" data-language="java">Java</div>
+                        <div class="tab" data-language="cpp">C++</div>
+                    </div>
+                    <button class="run-btn">▶ Run Code</button>
+                </div>
+                <div class="code-content" id="codeContent">
+                    <pre># Two Sum Problem - LeetCode Easy
+def two_sum(nums, target):
+    num_map = {}
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in num_map:
+            return [num_map[complement], i]
+        num_map[num] = i
+    return []
+
+# Test the function
+nums = [2, 7, 11, 15]
+target = 9
+result = two_sum(nums, target)
+print(f"Indices: {result}")  # Output: [0, 1]</pre>
+                </div>
+                <div class="output-section" id="outputSection" style="display: none;">
+                    <div class="output-header">Output:</div>
+                    <div class="output-content" id="outputContent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo-section">
+        <div class="container">
+            <h2 class="section-title">Platform Capabilities</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <h4>🔥 Real-time Compilation</h4>
+                    <p>Execute code instantly with detailed error reporting and performance metrics</p>
+                </div>
+                <div class="demo-card">
+                    <h4>📱 Mobile Responsive</h4>
+                    <p>Practice anywhere, anytime with our fully responsive mobile interface</p>
+                </div>
+                <div class="demo-card">
+                    <h4>🤖 AI-Powered Hints</h4>
+                    <p>Get intelligent hints and explanations when you're stuck on a problem</p>
+                </div>
+                <div class="demo-card">
+                    <h4>⚡ Lightning Fast</h4>
+                    <p>Optimized performance with sub-second response times for all operations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="aptitude.html">Practice Questions</a></li>
+                    <li><a href="coding.html">Code Compiler</a></li>
+                    <li><a href="hr.html">Mock Interviews</a></li>
+                    <li><a href="dashboard.html">Progress Dashboard</a></li>
+                    <li><a href="roadmap.html">Learning Roadmaps</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Companies</h4>
+                <ul>
+                    <li><a href="#">Google Questions</a></li>
+                    <li><a href="#">Amazon Prep</a></li>
+                    <li><a href="#">Microsoft Practice</a></li>
+                    <li><a href="#">TCS Questions</a></li>
+                    <li><a href="#">Infosys Prep</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <ul>
+                    <li><a href="#">Daily Challenges</a></li>
+                    <li><a href="#">HR Simulator</a></li>
+                    <li><a href="leaderboard.html">Leaderboards</a></li>
+                    <li><a href="#">PDF Export</a></li>
+                    <li><a href="#">Bookmarks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Bug Reports</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodePrep Pro. All rights reserved. Built with 🔥 for interview success.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:3000/api'; // Change this to your backend URL
+
+        // MongoDB Platform API Class
+        class MongoDBPlatform {
+            constructor(baseUrl) {
+                this.baseUrl = baseUrl;
+                this.currentUser = this.getCurrentUser();
+            }
+
+            // Get current user from session
+            getCurrentUser() {
+                const rememberUser = localStorage.getItem('rememberUser') === 'true';
+                if (rememberUser) {
+                    return JSON.parse(localStorage.getItem('userSession') || 'null');
+                }
+                return JSON.parse(sessionStorage.getItem('userSession') || 'null');
+            }
+
+            // Get authentication headers
+            getAuthHeaders() {
+                if (this.currentUser && this.currentUser.token) {
+                    return {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${this.currentUser.token}`
+                    };
+                }
+                return {
+                    'Content-Type': 'application/json'
+                };
+            }
+
+            // Get platform statistics
+            async getPlatformStats() {
+                try {
+                    const response = await fetch(`${this.baseUrl}/stats/platform`, {
+                        method: 'GET',
+                        headers: this.getAuthHeaders()
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch platform stats');
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    console.warn('Could not load platform stats (offline mode):', error.message);
+                    return null;
+                }
+            }
+
+            // Execute code using compiler API
+            async executeCode(language, code) {
+                try {
+                    const response = await fetch(`${this.baseUrl}/compiler/execute`, {
+                        method: 'POST',
+                        headers: this.getAuthHeaders(),
+                        body: JSON.stringify({
+                            language: language,
+                            code: code
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Compilation failed');
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    console.error('Code execution error:', error);
+                    throw error;
+                }
+            }
+
+            // Get user profile data
+            async getUserProfile() {
+                if (!this.currentUser) return null;
+
+                try {
+                    const response = await fetch(`${this.baseUrl}/users/profile`, {
+                        method: 'GET',
+                        headers: this.getAuthHeaders()
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch user profile');
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    console.warn('Could not load user profile:', error.message);
+                    return null;
+                }
+            }
+        }
+
+        // Code samples for different languages
+        const codeSamples = {
+            python: `# Two Sum Problem - LeetCode Easy
+def two_sum(nums, target):
+    num_map = {}
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in num_map:
+            return [num_map[complement], i]
+        num_map[num] = i
+    return []
+
+# Test the function
+nums = [2, 7, 11, 15]
+target = 9
+result = two_sum(nums, target)
+print(f"Indices: {result}")  # Output: [0, 1]`,
+            
+            javascript: `// Two Sum Problem - LeetCode Easy
+function twoSum(nums, target) {
+    const numMap = new Map();
+    for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+        if (numMap.has(complement)) {
+            return [numMap.get(complement), i];
+        }
+        numMap.set(nums[i], i);
+    }
+    return [];
+}
+
+// Test the function
+const nums = [2, 7, 11, 15];
+const target = 9;
+const result = twoSum(nums, target);
+console.log(\`Indices: [\${result.join(', ')}]\`); // Output: [0, 1]`,
+
+            java: `// Two Sum Problem - LeetCode Easy
+import java.util.*;
+
+public class TwoSum {
+    public static int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> numMap = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+            if (numMap.containsKey(complement)) {
+                return new int[]{numMap.get(complement), i};
+            }
+            numMap.put(nums[i], i);
+        }
+        return new int[]{};
+    }
+    
+    public static void main(String[] args) {
+        int[] nums = {2, 7, 11, 15};
+        int target = 9;
+        int[] result = twoSum(nums, target);
+        System.out.println("Indices: [" + result[0] + ", " + result[1] + "]");
+    }
+}`,
+
+            cpp: `// Two Sum Problem - LeetCode Easy
+#include <iostream>
+#include <vector>
+#include <unordered_map>
+using namespace std;
+
+vector<int> twoSum(vector<int>& nums, int target) {
+    unordered_map<int, int> numMap;
+    for (int i = 0; i < nums.size(); i++) {
+        int complement = target - nums[i];
+        if (numMap.find(complement) != numMap.end()) {
+            return {numMap[complement], i};
+        }
+        numMap[nums[i]] = i;
+    }
+    return {};
+}
+
+int main() {
+    vector<int> nums = {2, 7, 11, 15};
+    int target = 9;
+    vector<int> result = twoSum(nums, target);
+    cout << "Indices: [" << result[0] << ", " << result[1] << "]" << endl;
+    return 0;
+}`
+        };
+
+        // Initialize MongoDB Platform
+        const platformAPI = new MongoDBPlatform(API_BASE_URL);
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            await initializePage();
+            setupEventListeners();
+            await loadPlatformStats();
+        });
+
+        async function initializePage() {
+            // Update auth buttons based on user session
+            const currentUser = platformAPI.getCurrentUser();
+            const authButtons = document.getElementById('authButtons');
+            
+            if (currentUser) {
+                authButtons.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <span style="color: white;">Welcome, ${currentUser.name || currentUser.email}</span>
+                        <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
+                        <button onclick="logout()" class="btn btn-primary">Logout</button>
+                    </div>
+                `;
+            }
+        }
+
+        async function loadPlatformStats() {
+            try {
+                const stats = await platformAPI.getPlatformStats();
+                if (stats) {
+                    updateStatsDisplay(stats);
+                }
+            } catch (error) {
+                console.warn('Using default stats (offline mode)');
+                // Keep default stats if API is not available
+            }
+        }
+
+        function updateStatsDisplay(stats) {
+            const heroStats = document.getElementById('heroStats');
+            if (stats && heroStats) {
+                heroStats.innerHTML = `
+                    <div class="stat">
+                        <span class="stat-number">${formatNumber(stats.activeUsers || 50000)}+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">${formatNumber(stats.totalQuestions || 1000)}+</span>
+                        <span class="stat-label">Questions</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">${stats.companies || 100}+</span>
+                        <span class="stat-label">Companies</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">${stats.successRate || 95}%</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                `;
+            }
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000) {
+                return Math.floor(num / 1000) + 'K';
+            }
+            return num.toString();
+        }
+
+        function setupEventListeners() {
+            const runBtn = document.querySelector('.run-btn');
+            const tabs = document.querySelectorAll('.tab');
+            const codeContent = document.getElementById('codeContent');
+
+            // Run button functionality
+            runBtn.addEventListener('click', async function () {
+                const activeTab = document.querySelector('.tab.active');
+                const language = activeTab.dataset.language;
+                const code = codeContent.textContent;
+
+                // Update button state
+                this.innerHTML = '⏳ Running...';
+                this.disabled = true;
+
+                try {
+                    // Try to execute code using API
+                    const result = await platformAPI.executeCode(language, code);
+                    showOutput(result.output || result.stdout || 'Code executed successfully!');
+                    this.innerHTML = '✅ Executed';
+                } catch (error) {
+                    console.warn('API execution failed, showing demo output:', error.message);
+                    // Fallback to demo output
+                    showDemoOutput(language);
+                    this.innerHTML = '✅ Demo Run';
+                }
+
+                // Reset button after delay
+                setTimeout(() => {
+                    this.innerHTML = '▶ Run Code';
+                    this.disabled = false;
+                }, 2000);
+            });
+
+            // Tab switching functionality
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const language = this.dataset.language;
+                    updateCodeContent(language);
+                });
+            });
+        }
+
+        function updateCodeContent(language) {
+            const codeContent = document.getElementById('codeContent');
+            const code = codeSamples[language] || codeSamples.python;
+            codeContent.innerHTML = `<pre>${code}</pre>`;
+        }
+
+        function showOutput(output) {
+            const outputSection = document.getElementById('outputSection');
+            const outputContent = document.getElementById('outputContent');
+            
+            outputContent.textContent = output;
+            outputSection.style.display = 'block';
+            
+            // Hide output after 5 seconds
+            setTimeout(() => {
+                outputSection.style.display = 'none';
+            }, 5000);
+        }
+
+        function showDemoOutput(language) {
+            const demoOutputs = {
+                python: 'Indices: [0, 1]',
+                javascript: 'Indices: [0, 1]',
+                java: 'Indices: [0, 1]',
+                cpp: 'Indices: [0, 1]'
+            };
+            
+            showOutput(demoOutputs[language] || demoOutputs.python);
+        }
+
+        function logout() {
+            // Clear all session data
+            localStorage.removeItem('userSession');
+            localStorage.removeItem('rememberUser');
+            localStorage.removeItem('userEmail');
+            sessionStorage.removeItem('userSession');
+            
+            // Reload page to update UI
+            window.location.reload();
+        }
+
+        // Smooth scrolling for demo link
+        document.querySelector('a[href="#compiler-demo"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('compiler-demo').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+
+</html>

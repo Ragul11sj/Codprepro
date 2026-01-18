@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CodePrep Pro</title>
+    <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="style/dashboard.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CodePrep Pro</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="aptitude.html">Aptitude</a></li>
+                    <li><a href="coding.html">Coding</a></li>
+                    <li><a href="hr.html">HR Interviews</a></li>
+                    <li><a href="roadmap.html">Roadmaps</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="amcat.html">Secure Test</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="dashboard-hero">
+        <div class="container">
+            <div class="welcome-section">
+                <h1>Welcome back, Ragul SJ! 👋</h1>
+                <p>Continue your interview preparation journey</p>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3>342</h3>
+                        <p>Problems Solved</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-content">
+                        <h3>15</h3>
+                        <p>Day Streak</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <h3>2.5h</h3>
+                        <p>Time Today</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <h3>85%</h3>
+                        <p>Accuracy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-content">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Progress Overview -->
+                <div class="dashboard-card progress-card">
+                    <div class="card-header">
+                        <h3>Progress Overview</h3>
+                        <div class="time-filter">
+                            <button class="filter-btn active" data-period="week">Week</button>
+                            <button class="filter-btn" data-period="month">Month</button>
+                            <button class="filter-btn" data-period="year">Year</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-card activity-card">
+                    <div class="card-header">
+                        <h3>Recent Activity</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon coding">💻</div>
+                            <div class="activity-content">
+                                <h4>Solved "Two Sum"</h4>
+                                <p>Coding • Easy • 2 hours ago</p>
+                            </div>
+                            <div class="activity-status success">✓</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon aptitude">📊</div>
+                            <div class="activity-content">
+                                <h4>Completed Algebra Practice</h4>
+                                <p>Aptitude • 15/15 questions • 4 hours ago</p>
+                            </div>
+                            <div class="activity-status success">✓</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon hr">🎤</div>
+                            <div class="activity-content">
+                                <h4>HR Mock Interview</h4>
+                                <p>HR • 20 minutes • Yesterday</p>
+                            </div>
+                            <div class="activity-status success">✓</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon coding">💻</div>
+                            <div class="activity-content">
+                                <h4>Attempted "Binary Tree"</h4>
+                                <p>Coding • Medium • 2 days ago</p>
+                            </div>
+                            <div class="activity-status pending">⏳</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Challenge -->
+                <div class="dashboard-card challenge-card">
+                    <div class="card-header">
+                        <h3>Daily Challenge</h3>
+                        <span class="challenge-date">July 18, 2025</span>
+                    </div>
+                    <div class="challenge-content">
+                        <div class="challenge-problem">
+                            <h4>Valid Parentheses</h4>
+                            <p>Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.</p>
+                            <div class="challenge-meta">
+                                <span class="difficulty medium">Medium</span>
+                                <span class="category">Stack</span>
+                            </div>
+                        </div>
+                        <div class="challenge-actions">
+                            <button class="btn btn-primary">Start Challenge</button>
+                            <button class="btn btn-secondary">View Hint</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Analytics -->
+                <div class="dashboard-card analytics-card">
+                    <div class="card-header">
+                        <h3>Performance Analytics</h3>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="metric">
+                            <div class="metric-icon">📈</div>
+                            <div class="metric-content">
+                                <h4>Success Rate</h4>
+                                <div class="metric-value">85%</div>
+                                <div class="metric-change positive">+5% from last week</div>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-icon">⏱</div>
+                            <div class="metric-content">
+                                <h4>Avg. Solve Time</h4>
+                                <div class="metric-value">12m</div>
+                                <div class="metric-change negative">+2m from last week</div>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-icon">🎯</div>
+                            <div class="metric-content">
+                                <h4>Accuracy</h4>
+                                <div class="metric-value">92%</div>
+                                <div class="metric-change positive">+3% from last week</div>
+                            </div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-icon">🔥</div>
+                            <div class="metric-content">
+                                <h4>Best Streak</h4>
+                                <div class="metric-value">25 days</div>
+                                <div class="metric-change neutral">Current: 15 days</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Distribution -->
+                <div class="dashboard-card skills-card">
+                    <div class="card-header">
+                        <h3>Skill Distribution</h3>
+                    </div>
+                    <div class="skills-chart">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bookmarks -->
+                <div class="dashboard-card bookmarks-card">
+                    <div class="card-header">
+                        <h3>Bookmarked Problems</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="bookmarks-list">
+                        <div class="bookmark-item">
+                            <div class="bookmark-icon">📌</div>
+                            <div class="bookmark-content">
+                                <h4>Longest Palindromic Substring</h4>
+                                <p>Dynamic Programming • Medium</p>
+                            </div>
+                            <button class="practice-btn">Practice</button>
+                        </div>
+                        <div class="bookmark-item">
+                            <div class="bookmark-icon">📌</div>
+                            <div class="bookmark-content">
+                                <h4>Merge K Sorted Lists</h4>
+                                <p>Linked List • Hard</p>
+                            </div>
+                            <button class="practice-btn">Practice</button>
+                        </div>
+                        <div class="bookmark-item">
+                            <div class="bookmark-icon">📌</div>
+                            <div class="bookmark-content">
+                                <h4>Binary Tree Inorder Traversal</h4>
+                                <p>Tree • Medium</p>
+                            </div>
+                            <button class="practice-btn">Practice</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Path -->
+                <div class="dashboard-card learning-path-card">
+                    <div class="card-header">
+                        <h3>Learning Path Progress</h3>
+                    </div>
+                    <div class="learning-paths">
+                        <div class="path-item">
+                            <div class="path-header">
+                                <h4>Data Structures & Algorithms</h4>
+                                <span class="path-progress">68%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 68%"></div>
+                            </div>
+                            <p>15 of 22 topics completed</p>
+                        </div>
+                        <div class="path-item">
+                            <div class="path-header">
+                                <h4>System Design</h4>
+                                <span class="path-progress">45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <p>9 of 20 topics completed</p>
+                        </div>
+                        <div class="path-item">
+                            <div class="path-header">
+                                <h4>Database Management</h4>
+                                <span class="path-progress">80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                            <p>12 of 15 topics completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dashboard-card quick-actions-card">
+                    <div class="card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn">
+                            <div class="action-icon">🎯</div>
+                            <span>Practice Problems</span>
+                        </button>
+                        <button class="quick-action-btn">
+                            <div class="action-icon">📝</div>
+                            <span>Take Mock Test</span>
+                        </button>
+                        <button class="quick-action-btn">
+                            <div class="action-icon">🎤</div>
+                            <span>HR Interview</span>
+                        </button>
+                        <button class="quick-action-btn">
+                            <div class="action-icon">📊</div>
+                            <span>View Analytics</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="aptitude.html">Practice Questions</a></li>
+                    <li><a href="coding.html">Code Compiler</a></li>
+                    <li><a href="hr.html">Mock Interviews</a></li>
+                    <li><a href="dashboard.html">Progress Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodePrep Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+     const authRoutes = require('./routes/authRoutes');
+    app.use('/api/auth', authRoutes); 
+    </script>
+
+</body>
+</html>

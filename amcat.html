@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Exam Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Prevent text selection and right click */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .exam-container {
+            display: none;
+            min-height: 100vh;
+            background: white;
+            position: relative;
+        }
+
+        .exam-header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .exam-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .exam-info {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .timer {
+            background: #e74c3c;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .security-status {
+            background: #27ae60;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .security-status.warning {
+            background: #f39c12;
+        }
+
+        .security-status.danger {
+            background: #e74c3c;
+        }
+
+        .main-content {
+            display: flex;
+            height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #f8f9fa;
+            border-right: 2px solid #dee2e6;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .q-nav-btn {
+            padding: 10px;
+            border: 2px solid #dee2e6;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .q-nav-btn:hover {
+            background: #e9ecef;
+        }
+
+        .q-nav-btn.current {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .q-nav-btn.answered {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .q-nav-btn.flagged {
+            background: #ffc107;
+            color: black;
+            border-color: #ffc107;
+        }
+
+        .exam-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .question-container {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .question-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .flag-btn {
+            padding: 8px 15px;
+            border: 2px solid #ffc107;
+            background: white;
+            color: #ffc107;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .flag-btn:hover, .flag-btn.flagged {
+            background: #ffc107;
+            color: white;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .option:hover {
+            background: #f8f9fa;
+            border-color: #007bff;
+        }
+
+        .option.selected {
+            background: #e3f2fd;
+            border-color: #007bff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .prev-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .prev-btn:hover {
+            background: #545b62;
+        }
+
+        .next-btn {
+            background: #007bff;
+            color: white;
+        }
+
+        .next-btn:hover {
+            background: #0056b3;
+        }
+
+        .submit-btn {
+            background: #dc3545;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+
+        .submit-btn:hover {
+            background: #c82333;
+        }
+
+        /* Setup Screen */
+        .setup-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .setup-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .setup-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .setup-subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .camera-preview {
+            width: 300px;
+            height: 200px;
+            border: 3px solid #dee2e6;
+            border-radius: 10px;
+            margin: 20px auto;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+
+        .setup-checks {
+            text-align: left;
+            margin: 30px 0;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 1rem;
+        }
+
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .check-icon.success {
+            background: #28a745;
+        }
+
+        .check-icon.pending {
+            background: #ffc107;
+            color: black;
+        }
+
+        .check-icon.failed {
+            background: #dc3545;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .start-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Security Warnings */
+        .security-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(220, 53, 69, 0.95);
+            color: white;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            text-align: center;
+        }
+
+        .warning-content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .warning-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .warning-message {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .continue-btn {
+            background: white;
+            color: #dc3545;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Fullscreen styles */
+        .fullscreen-prompt {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            text-align: center;
+        }
+
+        /* Disable context menu */
+        .no-context {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .exam-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .exam-info {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body class="no-context">
+    <!-- Setup Screen -->
+    <div class="setup-container" id="setupContainer">
+        <div class="setup-card">
+            <h1 class="setup-title">🔒 Secure Exam</h1>
+            <p class="setup-subtitle">Please complete the system checks before starting</p>
+            
+            <div class="camera-preview" id="cameraPreview">
+                <video id="cameraVideo" width="100%" height="100%" autoplay muted style="border-radius: 7px; display: none;"></video>
+                <div id="cameraPlaceholder">📷 Camera Preview</div>
+            </div>
+            
+            <div class="setup-checks">
+                <div class="check-item">
+                    <div class="check-icon pending" id="cameraCheck">⏳</div>
+                    <span>Camera Access</span>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pending" id="micCheck">⏳</div>
+                    <span>Microphone Access</span>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pending" id="fullscreenCheck">⏳</div>
+                    <span>Fullscreen Mode</span>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pending" id="securityCheck">⏳</div>
+                    <span>Security Protocols</span>
+                </div>
+            </div>
+            
+            <button class="start-btn" id="startExamBtn" disabled>Start Exam</button>
+        </div>
+    </div>
+
+    <!-- Fullscreen Prompt -->
+    <div class="fullscreen-prompt" id="fullscreenPrompt">
+        <h2>⚠️ Fullscreen Required</h2>
+        <p>This exam must be taken in fullscreen mode for security purposes.</p>
+        <button class="continue-btn" onclick="enterFullscreen()">Enter Fullscreen</button>
+    </div>
+
+    <!-- Security Warning -->
+    <div class="security-warning" id="securityWarning">
+        <div class="warning-content">
+            <h2 class="warning-title">⚠️ Security Violation Detected</h2>
+            <p class="warning-message" id="warningMessage">You have attempted to switch tabs or minimize the window. This action has been logged.</p>
+            <button class="continue-btn" onclick="hideSecurityWarning()">Continue Exam</button>
+        </div>
+    </div>
+
+    <!-- Main Exam Interface -->
+    <div class="exam-container" id="examContainer">
+        <header class="exam-header">
+            <div class="exam-title">📝 Online Assessment</div>
+            <div class="exam-info">
+                <div class="timer" id="examTimer">180:00</div>
+                <div class="security-status" id="securityStatus">🟢 Secure</div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3 style="margin-bottom: 15px; color: #2c3e50;">Questions</h3>
+                <div class="question-nav" id="questionNav">
+                    <!-- Question navigation buttons will be generated here -->
+                </div>
+                
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #dee2e6;">
+                    <h4 style="margin-bottom: 15px; color: #2c3e50;">Legend</h4>
+                    <div style="font-size: 0.9rem;">
+                        <div style="margin: 8px 0;"><span style="color: #28a745;">●</span> Answered</div>
+                        <div style="margin: 8px 0;"><span style="color: #ffc107;">●</span> Flagged</div>
+                        <div style="margin: 8px 0;"><span style="color: #007bff;">●</span> Current</div>
+                        <div style="margin: 8px 0;"><span style="color: #dee2e6;">●</span> Not Visited</div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="exam-area">
+                <div class="question-container" id="questionContainer">
+                    <!-- Questions will be loaded here -->
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="nav-btn prev-btn" id="prevBtn" onclick="previousQuestion()">← Previous</button>
+                    <button class="nav-btn next-btn" id="nextBtn" onclick="nextQuestion()">Next →</button>
+                    <button class="nav-btn submit-btn" id="submitBtn" onclick="submitExam()" style="display: none;">Submit Exam</button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Exam state
+        let currentQuestion = 0;
+        let examData = [];
+        let userAnswers = {};
+        let flaggedQuestions = new Set();
+        let examStartTime = null;
+        let examDuration = 180; // minutes
+        let securityViolations = 0;
+        let examTimer = null;
+        let mediaStream = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+
+        // Security monitoring
+        let tabSwitchCount = 0;
+        let isExamActive = false;
+        let lastActivityTime = Date.now();
+
+        // Sample exam questions
+        const sampleQuestions = [
+             {
+                id: 1,
+                section: 0,
+                category: "aptitude",
+                question: "A train 125 meters long running at 50 km/hr crosses a bridge in 30 seconds. What is the length of the bridge?",
+                options: ["292 meters", "542 meters", "292.5 meters", "291.67 meters"],
+                type: "single"
+            },
+            {
+                id: 2,
+                section: 0,
+                category: "aptitude",
+                question: "If the compound interest on a sum for 2 years at 10% per annum is ₹420, what is the simple interest on the same sum for the same period at the same rate?",
+                options: ["₹400", "₹380", "₹360", "₹440"],
+                type: "single"
+            },
+            {
+                id: 3,
+                section: 0,
+                category: "aptitude",
+                question: "In a mixture of 60 litres, the ratio of milk and water is 2:1. How much water should be added to make the ratio 1:2?",
+                options: ["40 litres", "60 litres", "80 litres", "120 litres"],
+                type: "single"
+            },
+            {
+                id: 4,
+                section: 0,
+                category: "aptitude",
+                question: "A person can row downstream 32 km in 4 hours and upstream 14 km in 7 hours. What is the speed of the current?",
+                options: ["1 km/hr", "2 km/hr", "3 km/hr", "4 km/hr"],
+                type: "single"
+            },
+            {
+                id: 5,
+                section: 0,
+                category: "aptitude",
+                question: "The average of 10 numbers is 23. If each number is increased by 4, what will be the new average?",
+                options: ["27", "25", "26", "24"],
+                type: "single"
+            },
+            {
+                id: 6,
+                section: 0,
+                category: "aptitude",
+                question: "A shopkeeper marks his goods 25% above cost price but gives a discount of 12%. What is his profit percentage?",
+                options: ["10%", "13%", "15%", "12%"],
+                type: "single"
+            },
+            {
+                id: 7,
+                section: 0,
+                category: "aptitude",
+                question: "If x² - 5x + 6 = 0, what are the possible values of x?",
+                options: ["2, 3", "1, 6", "-2, -3", "2, -3"],
+                type: "single"
+            },
+            {
+                id: 8,
+                section: 0,
+                category: "aptitude",
+                question: "The ratio of ages of A and B is 3:4. After 6 years, their ratio will be 4:5. What is A's current age?",
+                options: ["18 years", "24 years", "30 years", "36 years"],
+                type: "single"
+            },
+            {
+                id: 9,
+                section: 0,
+                category: "aptitude",
+                question: "A circle has radius 7 cm. What is the area of the sector with central angle 60°?",
+                options: ["25.67 cm²", "77/3 cm²", "22 cm²", "154/6 cm²"],
+                type: "single"
+            },
+            {
+                id: 10,
+                section: 0,
+                category: "aptitude",
+                question: "If log₂(x) = 5, what is the value of x?",
+                options: ["10", "25", "32", "64"],
+                type: "single"
+            },
+            {
+                id: 11,
+                section: 0,
+                category: "aptitude",
+                question: "A bag contains 5 red, 3 blue, and 2 green balls. What is the probability of drawing a blue ball?",
+                options: ["3/10", "1/3", "3/8", "2/5"],
+                type: "single"
+            },
+            {
+                id: 12,
+                section: 0,
+                category: "aptitude",
+                question: "If sin θ = 3/5, what is the value of cos θ (θ in first quadrant)?",
+                options: ["4/5", "3/4", "5/4", "5/3"],
+                type: "single"
+            },
+            {
+                id: 13,
+                section: 0,
+                category: "aptitude",
+                question: "The sum of first n natural numbers is 55. What is the value of n?",
+                options: ["9", "10", "11", "12"],
+                type: "single"
+            },
+            {
+                id: 14,
+                section: 0,
+                category: "aptitude",
+                question: "A rectangular field has perimeter 240m and length is twice the breadth. What is the area?",
+                options: ["3200 m²", "1600 m²", "2400 m²", "4800 m²"],
+                type: "single"
+            },
+            {
+                id: 15,
+                section: 0,
+                category: "aptitude",
+                question: "If 3^x = 81, what is the value of x?",
+                options: ["3", "4", "5", "6"],
+                type: "single"
+            },
+            {
+                id: 16,
+                section: 0,
+                category: "aptitude",
+                question: "A man invests ₹8000 at 15% per annum compound interest. What amount will he get after 2 years?",
+                options: ["₹10,580", "₹10,540", "₹10,620", "₹10,560"],
+                type: "single"
+            },
+            {
+                id: 17,
+                section: 0,
+                category: "aptitude",
+                question: "The HCF of 96 and 120 is:",
+                options: ["12", "24", "8", "16"],
+                type: "single"
+            },
+            {
+                id: 18,
+                section: 0,
+                category: "aptitude",
+                question: "If 2x + 3y = 12 and x - y = 1, what is the value of y?",
+                options: ["2", "3", "1", "4"],
+                type: "single"
+            },
+            {
+                id: 19,
+                section: 0,
+                category: "aptitude",
+                question: "A pyramid has a square base of side 6 cm and height 8 cm. What is its volume?",
+                options: ["96 cm³", "144 cm³", "72 cm³", "108 cm³"],
+                type: "single"
+            },
+           {
+                id: 20,
+                section: 0,
+                category: "aptitude",
+                question: "If the cost price is ₹400 and selling price is ₹500, what is the profit percentage?",
+                options: ["20%", "25%", "30%", "15%"], // Corrected: Added ']'
+                type: "single" // Corrected: Added missing 'type' property
+            }, // Corrected: Added ',' to separate from the next object
+            {
+                id: 21,
+                section: 0,
+                category: "aptitude",
+                question: "A tank can be filled by pipe A in 8 hours and by pipe B in 12 hours. If both pipes are opened together, in how many hours will the tank be filled?",
+                options: ["4.8 hours", "5.2 hours", "4.5 hours", "5 hours"],
+                type: "single"
+            },
+            // ... (continue to review and fix all other questions similarly)
+            {
+                id: 22,
+                section: 0,
+                category: "aptitude",
+                question: "The diagonal of a rectangle is 25 cm and one side is 15 cm. What is the area of the rectangle?",
+                options: ["300 cm²", "375 cm²", "225 cm²", "450 cm²"],
+                type: "single"
+            },
+            {
+                id: 23,
+                section: 0,
+                category: "aptitude",
+                question: "If 15% of a number is 45, what is 25% of the same number?",
+                options: ["75", "60", "90", "105"],
+                type: "single"
+            },
+            {
+                id: 24,
+                section: 0,
+                category: "aptitude",
+                question: "A cube has surface area 384 cm². What is its volume?",
+                options: ["512 cm³", "729 cm³", "216 cm³", "343 cm³"],
+                type: "single"
+            },
+            {
+                id: 25,
+                section: 0,
+                category: "aptitude",
+                question: "The simple interest on ₹2000 for 3 years at 8% per annum is:",
+                options: ["₹480", "₹520", "₹560", "₹600"],
+                type: "single"
+            },
+
+            // Logical Reasoning (20 questions)
+            {
+                id: 26,
+                section: 1,
+                category: "logical",
+                question: "In a certain code, COMPUTER is written as RFUVQMPC. How is MEDICINE written in that code?",
+                options: ["MFEJDJOE", "EOJDJOEF", "NFEJDJOF", "OJDJOEFN"],
+                type: "single"
+            },
+            {
+                id: 27,
+                section: 1,
+                category: "logical",
+                question: "If all roses are flowers and some flowers are red, which conclusion is definitely true?",
+                options: ["All roses are red", "Some roses are red", "Some flowers are roses", "All red things are flowers"],
+                type: "single"
+            },
+            {
+                id: 28,
+                section: 1,
+                category: "logical",
+                question: "Find the next number in the series: 2, 6, 12, 20, 30, ?",
+                options: ["42", "40", "38", "44"],
+                type: "single"
+            },
+            {
+                id: 29,
+                section: 1,
+                category: "logical",
+                question: "A is taller than B. C is shorter than B. D is taller than A. Who is the shortest?",
+                options: ["A", "B", "C", "D"],
+                type: "single"
+            },
+            {
+                id: 30,
+                section: 1,
+                category: "logical",
+                question: "If TRAIN is coded as 91654 and LIGHT is coded as 85271, what is the code for NIGHT?",
+                options: ["45271", "47521", "45721", "47251"],
+                type: "single"
+            },
+            {
+                id: 31,
+                section: 1,
+                category: "logical",
+                question: "Which of the following is the odd one out? Square, Rectangle, Triangle, Circle",
+                options: ["Square", "Rectangle", "Triangle", "Circle"],
+                type: "single"
+            },
+            {
+                id: 32,
+                section: 1,
+                category: "logical",
+                question: "If Monday is the 1st day, what day will it be on the 100th day?",
+                options: ["Monday", "Tuesday", "Wednesday", "Thursday"],
+                type: "single"
+            },
+            {
+                id: 33,
+                section: 1,
+                category: "logical",
+                question: "In a family of 6 members A, B, C, D, E, F: A and B are married couple. D is the only son of C. F is the brother of E. C is the sister of A. How is F related to A?",
+                options: ["Son", "Brother", "Nephew", "Uncle"],
+                type: "single"
+            },
+            {
+                id: 34,
+                section: 1,
+                category: "logical",
+                question: "Complete the analogy: Book : Author :: Song : ?",
+                options: ["Singer", "Composer", "Musician", "Artist"],
+                type: "single"
+            },
+            {
+                id: 35,
+                section: 1,
+                category: "logical",
+                question: "If BAT = 23, CAT = 24, what does RAT equal?",
+                options: ["39", "40", "41", "42"],
+                type: "single"
+            },
+            {
+                id: 36,
+                section: 1,
+                category: "logical",
+                question: "Find the missing number: 8, 27, 64, 125, ?",
+                options: ["196", "216", "256", "343"],
+                type: "single"
+            },
+            {
+                id: 37,
+                section: 1,
+                category: "logical",
+                question: "If all engineers are smart and some smart people are creative, which statement is true?",
+                options: ["All engineers are creative", "Some engineers might be creative", "No engineers are creative", "All creative people are engineers"],
+                type: "single"
+            },
+            {
+                id: 38,
+                section: 1,
+                category: "logical",
+                question: "In a row of students, A is 7th from left and 12th from right. How many students are in the row?",
+                options: ["18", "19", "20", "17"],
+                type: "single"
+            },
+            {
+                id: 39,
+                section: 1,
+                category: "logical",
+                question: "If FRIEND is written as GSJFOE, how is MOTHER written?",
+                options: ["NPUIFS", "NQVJGT", "OPUIFS", "NPVIFS"],
+                type: "single"
+            },
+            {
+                id: 40,
+                section: 1,
+                category: "logical",
+                question: "Complete the series: AZ, BY, CX, DW, ?",
+                options: ["EV", "EW", "FV", "EU"],
+                type: "single"
+            },
+            {
+                id: 41,
+                section: 1,
+                category: "logical",
+                question: "Five friends are sitting in a row. A is to the left of B but right of C. D is to the right of B but left of E. Who is in the middle?",
+                options: ["A", "B", "C", "D"],
+                type: "single"
+            },
+            {
+                id: 42,
+                section: 1,
+                category: "logical",
+                question: "If 1=5, 2=25, 3=125, 4=625, then 5=?",
+                options: ["3125", "3025", "2525", "3225"],
+                type: "single"
+            },
+            {
+                id: 43,
+                section: 1,
+                category: "logical",
+                question: "Water : Steam :: Ice : ?",
+                options: ["Snow", "Water", "Vapor", "Frost"],
+                type: "single"
+            },
+            {
+                id: 44,
+                section: 1,
+                category: "logical",
+                question: "If 'SYSTEM' is coded as 'TZTUDN', what is the code for 'MOBILE'?",
+                options: ["NPCJMF", "OPCJMF", "NQCJNF", "NPCKMF"],
+                type: "single"
+            },
+            {
+                id: 45,
+                section: 1,
+                category: "logical",
+                question: "Find the odd one: 121, 144, 169, 196, 202",
+                options: ["121", "144", "202", "196"],
+                type: "single"
+            },
+
+            // Technical Skills (25 questions)
+            {
+                id: 46,
+                section: 2,
+                category: "technical",
+                question: "In object-oriented programming, what does 'polymorphism' mean?",
+                options: ["Multiple inheritance", "Method overloading and overriding", "Data encapsulation", "Code reusability"],
+                type: "single"
+            },
+            {
+                id: 47,
+                section: 2,
+                category: "technical",
+                question: "Which data structure uses LIFO (Last In First Out) principle?",
+                options: ["Queue", "Stack", "Array", "Linked List"],
+                type: "single"
+            },
+            {
+                id: 48,
+                section: 2,
+                category: "technical",
+                question: "What is the time complexity of binary search algorithm?",
+                options: ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+                type: "single"
+            },
+            {
+                id: 49,
+                section: 2,
+                category: "technical",
+                question: "In SQL, which command is used to retrieve data from a database?",
+                options: ["INSERT", "UPDATE", "SELECT", "DELETE"],
+                type: "single"
+            },
+            {
+                id: 50,
+                section: 2,
+                category: "technical",
+                question: "What does HTTP stand for?",
+                options: ["HyperText Transfer Protocol", "HyperText Transmission Protocol", "HyperLink Transfer Protocol", "HyperMedia Transfer Protocol"],
+                type: "single"
+            },
+            {
+                id: 51,
+                section: 2,
+                category: "technical",
+                question: "Which of the following is NOT a programming paradigm?",
+                options: ["Object-oriented", "Functional", "Procedural", "Sequential"],
+                type: "single"
+            },
+            {
+                id: 52,
+                section: 2,
+                category: "technical",
+                question: "In network topology, what does 'LAN' stand for?",
+                options: ["Large Area Network", "Local Area Network", "Long Area Network", "Limited Area Network"],
+                type: "single"
+            },
+            {
+                id: 53,
+                section: 2,
+                category: "technical",
+                question: "Which sorting algorithm has the best average-case time complexity?",
+                options: ["Bubble Sort", "Selection Sort", "Quick Sort", "Insertion Sort"],
+                type: "single"
+            },
+            {
+                id: 54,
+                section: 2,
+                category: "technical",
+                question: "What is the primary function of an operating system?",
+                options: ["Run applications", "Manage hardware resources", "Provide user interface", "All of the above"],
+                type: "single"
+            },
+            {
+                id: 55,
+                section: 2,
+                category: "technical",
+                question: "In database normalization, what is the purpose of 1NF (First Normal Form)?",
+                options: ["Remove partial dependencies", "Remove transitive dependencies", "Eliminate duplicate rows", "Remove multi-valued attributes"],
+                type: "single"
+            },
+            {
+                id: 56,
+                section: 2,
+                category: "technical",
+                question: "Which protocol is used for secure web communication?",
+                options: ["HTTP", "HTTPS", "FTP", "SMTP"],
+                type: "single"
+            },
+            {
+                id: 57,
+                section: 2,
+                category: "technical",
+                question: "What is the output of: print(2**3**2) in Python?",
+                options: ["64", "512", "18", "256"],
+                type: "single"
+            },
+            {
+                id: 58,
+                section: 2,
+                category: "technical",
+                question: "In software engineering, what does 'SDLC' stand for?",
+                options: ["Software Development Life Cycle", "System Development Life Cycle", "Software Design Life Cycle", "System Design Life Cycle"],
+                type: "single"
+            },
+            {
+                id: 59,
+                section: 2,
+                category: "technical",
+                question: "Which of the following is a NoSQL database?",
+                options: ["MySQL", "PostgreSQL", "MongoDB", "Oracle"],
+                type: "single"
+            },
+            {
+                id: 60,
+                section: 2,
+                category: "technical",
+                question: "What does 'API' stand for in software development?",
+                options: ["Application Programming Interface", "Application Program Integration", "Automated Programming Interface", "Advanced Programming Interface"],
+                type: "single"
+            },
+            {
+                id: 61,
+                section: 2,
+                category: "technical",
+                question: "In computer networks, what is the purpose of DNS?",
+                options: ["Data encryption", "Domain name resolution", "Data compression", "Network routing"],
+                type: "single"
+            },
+            {
+                id: 62,
+                section: 2,
+                category: "technical",
+                question: "Which design pattern ensures a class has only one instance?",
+                options: ["Factory", "Observer", "Singleton", "Strategy"],
+                type: "single"
+            },
+            {
+                id: 63,
+                section: 2,
+                category: "technical",
+                question: "What is the space complexity of merge sort algorithm?",
+                options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+                type: "single"
+            },
+            {
+                id: 64,
+                section: 2,
+                category: "technical",
+                question: "In Git version control, what command is used to create a new branch?",
+                options: ["git branch", "git checkout -b", "git create", "Both A and B"],
+                type: "single"
+            },
+            {
+                id: 65,
+                section: 2,
+                category: "technical",
+                question: "Which of the following is NOT a cloud service model?",
+                options: ["IaaS", "PaaS", "SaaS", "DaaS"],
+                type: "single"
+            },
+            {
+                id: 66,
+                section: 2,
+                category: "technical",
+                question: "What is the purpose of a constructor in OOP?",
+                options: ["Destroy objects", "Initialize objects", "Copy objects", "Compare objects"],
+                type: "single"
+            },
+            {
+                id: 67,
+                section: 2,
+                category: "technical",
+                question: "In machine learning, what is 'overfitting'?",
+                options: ["Model performs well on training data but poorly on test data", "Model performs poorly on both training and test data", "Model is too simple", "Model has too few parameters"],
+                type: "single"
+            },
+            {
+                id: 68,
+                section: 2,
+                category: "technical",
+                question: "Which data structure is best for implementing BFS (Breadth-First Search)?",
+                options: ["Stack", "Queue", "Array", "Tree"],
+                type: "single"
+            },
+            {
+                id: 69,
+                section: 2,
+                category: "technical",
+                question: "What does 'ACID' properties ensure in database transactions?",
+                options: ["Atomicity, Consistency, Isolation, Durability", "Accuracy, Completeness, Integrity, Dependability", "Association, Coordination, Integration, Distribution", "Authentication, Confidentiality, Integrity, Data-protection"],
+                type: "single"
+            },
+            {
+                id: 70,
+                section: 2,
+                category: "technical",
+                question: "In cybersecurity, what is a 'firewall' primarily used for?",
+                options: ["Data encryption", "Network traffic filtering", "Password management", "Data backup"],
+                type: "single"
+            },
+
+            // Verbal Ability (20 questions)
+            {
+                id: 71,
+                section: 3,
+                category: "verbal",
+                question: "Choose the word that is most similar in meaning to 'METICULOUS':",
+                options: ["Careless", "Thorough", "Quick", "Simple"],
+                type: "single"
+            },
+            {
+                id: 72,
+                section: 3,
+                category: "verbal",
+                question: "Identify the grammatically correct sentence:",
+                options: ["Neither of the students were present", "Neither of the students was present", "Neither of the students are present", "Neither of the student was present"],
+                type: "single"
+            },
+            {
+                id: 73,
+                section: 3,
+                category: "verbal",
+                question: "Choose the antonym of 'PROLIFIC':",
+                options: ["Productive", "Fertile", "Barren", "Creative"],
+                type: "single"
+            },
+            {
+                id: 74,
+                section: 3,
+                category: "verbal",
+                question: "Complete the analogy: Doctor : Hospital :: Teacher : ?",
+                options: ["Student", "School", "Book", "Knowledge"],
+                type: "single"
+            },
+            {
+                id: 75,
+                section: 3,
+                category: "verbal",
+                question: "Choose the correctly spelled word:",
+                options: ["Accomodate", "Accommodate", "Acomodate", "Acommodate"],
+                type: "single"
+            },
+            {
+                id: 76,
+                section: 3,
+                category: "verbal",
+                question: "Select the word that best completes the sentence: 'The research was so _______ that it took five years to complete.'",
+                options: ["Superficial", "Comprehensive", "Brief", "Simple"],
+                type: "single"
+            },
+            {
+                id: 77,
+                section: 3,
+                category: "verbal",
+                question: "What does the idiom 'Break the ice' mean?",
+                options: ["To start a conversation", "To break something", "To be very cold", "To solve a problem"],
+                type: "single"
+            },
+            {
+                id: 78,
+                section: 3,
+                category: "verbal",
+                question: "Choose the passive voice of: 'The engineer designed the bridge.'",
+                options: ["The bridge was designed by the engineer", "The bridge is designed by the engineer", "The bridge has been designed by the engineer", "The bridge will be designed by the engineer"],
+                type: "single"
+            },
+            {
+                id: 79,
+                section: 3,
+                category: "verbal",
+                question: "Identify the part of speech of the underlined word: 'The students study HARD for their exams.'",
+                options: ["Noun", "Verb", "Adjective", "Adverb"],
+                type: "single"
+            },
+            {
+                id: 80,
+                section: 3,
+                category: "verbal",
+                question: "Choose the word that is opposite in meaning to 'OPTIMISTIC':",
+                options: ["Hopeful", "Positive", "Pessimistic", "Confident"],
+                type: "single"
+            },
+            {
+                id: 81,
+                section: 3,
+                category: "verbal",
+                question: "Select the sentence with correct punctuation:",
+                options: ["The CEO said, 'Innovation is key to success'.", "The CEO said 'Innovation is key to success.'", "The CEO said, Innovation is key to success.", "The CEO said 'Innovation is key to success'."],
+                type: "single"
+            },
+            {
+                id: 82,
+                section: 3,
+                category: "verbal",
+                question: "What is the meaning of 'UBIQUITOUS'?",
+                options: ["Rare", "Present everywhere", "Ancient", "Modern"],
+                type: "single"
+            },
+            {
+                id: 83,
+                section: 3,
+                category: "verbal",
+                question: "Choose the correct form: 'If I _______ rich, I would help the poor.'",
+                options: ["was", "were", "am", "will be"],
+                type: "single"
+            },
+            {
+                id: 84,
+                section: 3,
+                category: "verbal",
+                question: "Identify the figure of speech in: 'Time is money.'",
+                options: ["Simile", "Metaphor", "Personification", "Hyperbole"],
+                type: "single"
+            },
+            {
+                id: 85,
+                section: 3,
+                category: "verbal",
+                question: "Choose the word that best fits: 'The software engineer showed great _______ in solving complex problems.'",
+                options: ["Ingenuity", "Laziness", "Confusion", "Anger"],
+                type: "single"
+            },
+            {
+                id: 86,
+                section: 3,
+                category: "verbal",
+                question: "What does 'COLLABORATE' mean?",
+                options: ["To work alone", "To work together", "To compete", "To supervise"],
+                type: "single"
+            },
+            {
+                id: 87,
+                section: 3,
+                category: "verbal",
+                question: "Choose the correct sentence structure:",
+                options: ["Although he studied hard but he failed", "Although he studied hard, he failed", "Although he studied hard, but he failed", "He studied hard although but he failed"],
+                type: "single"
+            },
+            {
+                id: 88,
+                section: 3,
+                category: "verbal",
+                question: "Select the synonym of 'INNOVATIVE':",
+                options: ["Traditional", "Creative", "Old-fashioned", "Boring"],
+                type: "single"
+            },
+            {
+                id: 89,
+                section: 3,
+                category: "verbal",
+                question: "What is the correct plural form of 'Analysis'?",
+                options: ["Analysises", "Analysis", "Analyses", "Analysi"],
+                type: "single"
+            },
+            {
+                id: 90,
+                section: 3,
+                category: "verbal",
+                question: "Choose the word that completes the sentence: 'The new technology will _______ the way we work.'",
+                options: ["Revolutionize", "Complicate", "Ignore", "Postpone"],
+                type: "single"
+            }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            examData = [...sampleQuestions];
+            setupEventListeners();
+            initializeSystemChecks();
+        });
+
+        function setupEventListeners() {
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                logSecurityEvent('Right-click attempted');
+                return false;
+            });
+
+            // Disable common keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Disable F12, Ctrl+Shift+I, Ctrl+U, etc.
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C')) ||
+                    (e.ctrlKey && e.key === 'u') ||
+                    (e.ctrlKey && e.key === 'r') ||
+                    (e.key === 'F5')) {
+                    e.preventDefault();
+                    logSecurityEvent('Developer tools access attempted');
+                    return false;
+                }
+            });
+
+            // Monitor tab visibility
+            document.addEventListener('visibilitychange', function() {
+                if (isExamActive && document.hidden) {
+                    handleTabSwitch();
+                }
+            });
+
+            // Monitor window focus
+            window.addEventListener('blur', function() {
+                if (isExamActive) {
+                    handleWindowBlur();
+                }
+            });
+
+            window.addEventListener('focus', function() {
+                if (isExamActive) {
+                    lastActivityTime = Date.now();
+                }
+            });
+
+            // Fullscreen monitoring
+            document.addEventListener('fullscreenchange', function() {
+                if (isExamActive && !document.fullscreenElement) {
+                    handleFullscreenExit();
+                }
+            });
+
+            // Mouse movement tracking
+            document.addEventListener('mousemove', function() {
+                lastActivityTime = Date.now();
+            });
+        }
+
+        async function initializeSystemChecks() {
+            // Check camera access
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: true, 
+                    audio: true 
+                });
+                
+                const video = document.getElementById('cameraVideo');
+                video.srcObject = mediaStream;
+                video.style.display = 'block';
+                document.getElementById('cameraPlaceholder').style.display = 'none';
+                
+                updateCheckStatus('cameraCheck', 'success');
+                updateCheckStatus('micCheck', 'success');
+                
+            } catch (error) {
+                console.error('Media access error:', error);
+                updateCheckStatus('cameraCheck', 'failed');
+                updateCheckStatus('micCheck', 'failed');
+            }
+
+            // Security protocols check
+            setTimeout(() => {
+                updateCheckStatus('securityCheck', 'success');
+                checkAllSystems();
+            }, 1000);
+        }
+
+        function updateCheckStatus(checkId, status) {
+            const checkIcon = document.getElementById(checkId);
+            checkIcon.className = `check-icon ${status}`;
+            
+            if (status === 'success') {
+                checkIcon.textContent = '✓';
+            } else if (status === 'failed') {
+                checkIcon.textContent = '✗';
+            }
+        }
+
+        function checkAllSystems() {
+            const checks = ['cameraCheck', 'micCheck', 'securityCheck'];
+            const allPassed = checks.every(checkId => {
+                const check = document.getElementById(checkId);
+                return check.classList.contains('success');
+            });
+
+            if (allPassed) {
+                document.getElementById('startExamBtn').disabled = false;
+                document.getElementById('startExamBtn').onclick = requestFullscreenAndStart;
+            }
+        }
+
+        function requestFullscreenAndStart() {
+            if (!document.fullscreenElement) {
+                document.getElementById('fullscreenPrompt').style.display = 'flex';
+            } else {
+                startExam();
+            }
+        }
+
+        async function enterFullscreen() {
+            try {
+                await document.documentElement.requestFullscreen();
+                document.getElementById('fullscreenPrompt').style.display = 'none';
+                updateCheckStatus('fullscreenCheck', 'success');
+                startExam();
+            } catch (error) {
+                console.error('Fullscreen error:', error);
+                alert('Fullscreen is required to start the exam.');
+            }
+        }
+
+        function startExam() {
+            isExamActive = true;
+            examStartTime = new Date();
+            
+            document.getElementById('setupContainer').style.display = 'none';
+            document.getElementById('examContainer').style.display = 'block';
+            
+            initializeExam();
+            startTimer();
+            startRecording();
+            
+            // Start activity monitoring
+            setInterval(checkActivity, 30000); // Check every 30 seconds
+        }
+
+        function initializeExam() {
+            generateQuestionNavigation();
+            displayQuestion(0);
+        }
+
+        function generateQuestionNavigation() {
+            const nav = document.getElementById('questionNav');
+            nav.innerHTML = '';
+            
+            examData.forEach((_, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'q-nav-btn';
+                btn.textContent = index + 1;
+                btn.onclick = () => navigateToQuestion(index);
+                nav.appendChild(btn);
+            });
+            
+            updateNavigationStatus();
+        }
+
+        function displayQuestion(index) {
+            if (index < 0 || index >= examData.length) return;
+            
+            currentQuestion = index;
+            const question = examData[index];
+            
+            const container = document.getElementById('questionContainer');
+            container.innerHTML = `
+                <div class="question-header">
+                    <div class="question-number">Question ${index + 1} of ${examData.length}</div>
+                    <div class="question-actions">
+                        <button class="flag-btn ${flaggedQuestions.has(index) ? 'flagged' : ''}" 
+                                onclick="toggleFlag(${index})">
+                            🏃 ${flaggedQuestions.has(index) ? 'Unflag' : 'Flag'}
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-text">${question.question}</div>
+                
+                <div class="options">
+                    ${question.options.map((option, optIndex) => `
+                        <div class="option ${userAnswers[index] === optIndex ? 'selected' : ''}" 
+                             onclick="selectOption(${index}, ${optIndex})">
+                            <input type="radio" name="question_${index}" value="${optIndex}" 
+                                   ${userAnswers[index] === optIndex ? 'checked' : ''}>
+                            <label>${String.fromCharCode(65 + optIndex)}. ${option}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            updateNavigationButtons();
+            updateNavigationStatus();
+            scrollToTop();
+        }
+
+        function selectOption(questionIndex, optionIndex) {
+            userAnswers[questionIndex] = optionIndex;
+            displayQuestion(questionIndex); // Refresh to show selection
+            logActivity('Answer selected', { question: questionIndex + 1, option: optionIndex });
+        }
+
+        function toggleFlag(questionIndex) {
+            if (flaggedQuestions.has(questionIndex)) {
+                flaggedQuestions.delete(questionIndex);
+            } else {
+                flaggedQuestions.add(questionIndex);
+            }
+            displayQuestion(questionIndex); // Refresh to show flag status
+            updateNavigationStatus();
+        }
+
+        function navigateToQuestion(index) {
+            displayQuestion(index);
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                displayQuestion(currentQuestion - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < examData.length - 1) {
+                displayQuestion(currentQuestion + 1);
+            }
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            prevBtn.style.display = currentQuestion > 0 ? 'block' : 'none';
+            
+            if (currentQuestion === examData.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        function updateNavigationStatus() {
+            const navButtons = document.querySelectorAll('.q-nav-btn');
+            navButtons.forEach((btn, index) => {
+                btn.classList.remove('current', 'answered', 'flagged');
+                
+                if (index === currentQuestion) {
+                    btn.classList.add('current');
+                } else if (userAnswers.hasOwnProperty(index)) {
+                    btn.classList.add('answered');
+                }
+                
+                if (flaggedQuestions.has(index)) {
+                    btn.classList.add('flagged');
+                }
+            });
+        }
+
+        function startTimer() {
+            let timeRemaining = examDuration * 60; // Convert to seconds
+            
+            examTimer = setInterval(() => {
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                
+                document.getElementById('examTimer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeRemaining <= 300) { // Last 5 minutes
+                    document.getElementById('examTimer').style.background = '#e74c3c';
+                }
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(examTimer);
+                    submitExam(true); // Auto-submit
+                    return;
+                }
+                
+                timeRemaining--;
+            }, 1000);
+        }
+
+        async function startRecording() {
+            try {
+                if (mediaStream) {
+                    mediaRecorder = new MediaRecorder(mediaStream);
+                    
+                    mediaRecorder.ondataavailable = function(event) {
+                        if (event.data.size > 0) {
+                            recordedChunks.push(event.data);
+                        }
+                    };
+                    
+                    mediaRecorder.start(10000); // Record in 10-second chunks
+                }
+            } catch (error) {
+                console.error('Recording error:', error);
+            }
+        }
+
+        function handleTabSwitch() {
+            tabSwitchCount++;
+            securityViolations++;
+            logSecurityEvent('Tab switch detected');
+            
+            updateSecurityStatus('warning');
+            showSecurityWarning('Tab switching is not allowed during the exam. This incident has been recorded.');
+            
+            if (securityViolations >= 3) {
+                updateSecurityStatus('danger');
+                showSecurityWarning('Multiple security violations detected. Your exam may be terminated.');
+            }
+        }
+
+        function handleWindowBlur() {
+            securityViolations++;
+            logSecurityEvent('Window lost focus');
+            updateSecurityStatus('warning');
+            showSecurityWarning('You have switched away from the exam window. Please stay focused on the exam.');
+        }
+
+        function handleFullscreenExit() {
+            securityViolations++;
+            logSecurityEvent('Fullscreen mode exited');
+            updateSecurityStatus('danger');
+            showSecurityWarning('Fullscreen mode is required. Please return to fullscreen immediately.');
+            
+            // Force back to fullscreen after a short delay
+            setTimeout(() => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(console.error);
+                }
+            }, 2000);
+        }
+
+        function updateSecurityStatus(level) {
+            const status = document.getElementById('securityStatus');
+            status.classList.remove('warning', 'danger');
+            
+            if (level === 'warning') {
+                status.classList.add('warning');
+                status.textContent = '🟡 Warning';
+            } else if (level === 'danger') {
+                status.classList.add('danger');
+                status.textContent = '🔴 Risk';
+            } else {
+                status.textContent = '🟢 Secure';
+            }
+        }
+
+        function showSecurityWarning(message) {
+            document.getElementById('warningMessage').textContent = message;
+            document.getElementById('securityWarning').style.display = 'flex';
+        }
+
+        function hideSecurityWarning() {
+            document.getElementById('securityWarning').style.display = 'none';
+            
+            // Reset security status after a warning
+            if (securityViolations < 3) {
+                setTimeout(() => {
+                    updateSecurityStatus('normal');
+                }, 5000);
+            }
+        }
+
+        function checkActivity() {
+            const now = Date.now();
+            const inactiveTime = (now - lastActivityTime) / 1000 / 60; // Minutes
+            
+            if (inactiveTime > 5) { // 5 minutes of inactivity
+                logSecurityEvent('Extended inactivity detected');
+                showSecurityWarning('You have been inactive for an extended period. Please continue with your exam.');
+                lastActivityTime = now;
+            }
+        }
+
+        function logSecurityEvent(event) {
+            const timestamp = new Date().toISOString();
+            console.log(`[SECURITY] ${timestamp}: ${event}`);
+            
+            // In a real implementation, this would be sent to the server
+            const securityLog = {
+                timestamp,
+                event,
+                questionNumber: currentQuestion + 1,
+                violationCount: securityViolations,
+                userAgent: navigator.userAgent
+            };
+            
+            // Store in memory for this demo
+            if (!window.securityLogs) {
+                window.securityLogs = [];
+            }
+            window.securityLogs.push(securityLog);
+        }
+
+        function logActivity(activity, data = {}) {
+            const timestamp = new Date().toISOString();
+            console.log(`[ACTIVITY] ${timestamp}: ${activity}`, data);
+            
+            // Store activity logs
+            if (!window.activityLogs) {
+                window.activityLogs = [];
+            }
+            window.activityLogs.push({
+                timestamp,
+                activity,
+                data,
+                questionNumber: currentQuestion + 1
+            });
+        }
+
+        function scrollToTop() {
+            const examArea = document.querySelector('.exam-area');
+            if (examArea) {
+                examArea.scrollTop = 0;
+            }
+        }
+
+        async function submitExam(autoSubmit = false) {
+            if (!autoSubmit) {
+                const confirmSubmit = confirm('Are you sure you want to submit your exam? This action cannot be undone.');
+                if (!confirmSubmit) {
+                    return;
+                }
+            }
+            
+            isExamActive = false;
+            clearInterval(examTimer);
+            
+            // Stop recording
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            
+            // Calculate results
+            const results = calculateResults();
+            
+            // Show results
+            showResults(results, autoSubmit);
+            
+            // Clean up media stream
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        function calculateResults() {
+            const totalQuestions = examData.length;
+            const answeredQuestions = Object.keys(userAnswers).length;
+            const unansweredQuestions = totalQuestions - answeredQuestions;
+            
+            // Sample correct answers (in real implementation, this would be server-side)
+            const correctAnswers = {
+                0: 2, // HTML
+                1: 0, // Application Programming Interface
+                2: 1, // Stack
+                3: 0, // Hiding internal implementation details
+                4: 1, // O(log n)
+                5: 1, // HTTPS
+                6: 0, // Structured Query Language
+                7: 2, // MongoDB
+                8: 0, // Track changes in code
+                9: 2  // Quick Sort
+            };
+            
+            let correctCount = 0;
+            for (let i = 0; i < totalQuestions; i++) {
+                if (userAnswers[i] === correctAnswers[i]) {
+                    correctCount++;
+                }
+            }
+            
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            
+            return {
+                totalQuestions,
+                answeredQuestions,
+                unansweredQuestions,
+                correctAnswers: correctCount,
+                incorrectAnswers: answeredQuestions - correctCount,
+                percentage,
+                securityViolations,
+                flaggedQuestions: flaggedQuestions.size,
+                timeTaken: examStartTime ? Math.round((Date.now() - examStartTime.getTime()) / 1000 / 60) : 0
+            };
+        }
+
+        function showResults(results, autoSubmit) {
+            const container = document.getElementById('examContainer');
+            
+            let gradeColor = '#28a745'; // Green
+            let gradeText = 'Excellent';
+            
+            if (results.percentage < 60) {
+                gradeColor = '#dc3545'; // Red
+                gradeText = 'Needs Improvement';
+            } else if (results.percentage < 80) {
+                gradeColor = '#ffc107'; // Yellow
+                gradeText = 'Good';
+            }
+            
+            container.innerHTML = `
+                <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div style="background: white; border-radius: 20px; padding: 50px; max-width: 600px; width: 90%; box-shadow: 0 20px 40px rgba(0,0,0,0.1); text-align: center;">
+                        <h1 style="color: #2c3e50; margin-bottom: 10px; font-size: 2.5rem;">🎉 Exam Completed</h1>
+                        <p style="color: #7f8c8d; margin-bottom: 30px; font-size: 1.1rem;">
+                            ${autoSubmit ? 'Your exam was automatically submitted when time expired.' : 'Thank you for completing the assessment.'}
+                        </p>
+                        
+                        <div style="background: linear-gradient(135deg, ${gradeColor}, ${gradeColor}dd); color: white; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                            <h2 style="margin: 0; font-size: 3rem;">${results.percentage}%</h2>
+                            <p style="margin: 10px 0 0; font-size: 1.2rem; opacity: 0.9;">${gradeText}</p>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; text-align: left;">
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                                <h4 style="color: #2c3e50; margin: 0 0 15px;">📊 Performance</h4>
+                                <div style="margin: 8px 0;"><strong>Total Questions:</strong> ${results.totalQuestions}</div>
+                                <div style="margin: 8px 0; color: #28a745;"><strong>Correct:</strong> ${results.correctAnswers}</div>
+                                <div style="margin: 8px 0; color: #dc3545;"><strong>Incorrect:</strong> ${results.incorrectAnswers}</div>
+                                <div style="margin: 8px 0; color: #6c757d;"><strong>Unanswered:</strong> ${results.unansweredQuestions}</div>
+                            </div>
+                            
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                                <h4 style="color: #2c3e50; margin: 0 0 15px;">🔍 Details</h4>
+                                <div style="margin: 8px 0;"><strong>Time Taken:</strong> ${results.timeTaken} mins</div>
+                                <div style="margin: 8px 0;"><strong>Flagged:</strong> ${results.flaggedQuestions}</div>
+                                <div style="margin: 8px 0; color: ${results.securityViolations > 0 ? '#dc3545' : '#28a745'};"><strong>Security:</strong> ${results.securityViolations} violations</div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: #e9ecef; padding: 20px; border-radius: 10px; margin: 20px 0; font-size: 0.9rem; color: #6c757d;">
+                            <p style="margin: 0;"><strong>Note:</strong> Your exam session has been recorded and monitored for security purposes. All activities and responses have been logged.</p>
+                        </div>
+                        
+                        <button onclick="window.location.reload()" style="background: linear-gradient(135deg, #007bff, #0056b3); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-size: 1.1rem; cursor: pointer; margin-top: 20px; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                            Take Another Exam
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Exit fullscreen
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(console.error);
+            }
+            
+            console.log('Exam Results:', results);
+            console.log('Security Logs:', window.securityLogs || []);
+            console.log('Activity Logs:', window.activityLogs || []);
+        }
+
+        // Additional security measures
+        
+        // Disable print
+        window.addEventListener('beforeprint', function(e) {
+            e.preventDefault();
+            logSecurityEvent('Print attempt blocked');
+            showSecurityWarning('Printing is not allowed during the exam.');
+            return false;
+        });
+
+        // Disable drag and drop
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Disable text selection on questions and options
+        document.addEventListener('selectstart', function(e) {
+            if (e.target.closest('.question-text') || e.target.closest('.options')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Monitor for multiple tabs/windows
+        let originalTitle = document.title;
+        let blinkInterval;
+        
+        document.addEventListener('visibilitychange', function() {
+            if (isExamActive) {
+                if (document.hidden) {
+                    // Start blinking title when tab is hidden
+                    blinkInterval = setInterval(() => {
+                        document.title = document.title === originalTitle ? '⚠️ Return to Exam' : originalTitle;
+                    }, 1000);
+                } else {
+                    // Stop blinking when tab is visible
+                    clearInterval(blinkInterval);
+                    document.title = originalTitle;
+                }
+            }
+        });
+
+        // Detect mobile device orientation change
+        window.addEventListener('orientationchange', function() {
+            if (isExamActive) {
+                logSecurityEvent('Device orientation changed');
+                setTimeout(() => {
+                    showSecurityWarning('Please keep your device in the same orientation throughout the exam.');
+                }, 500);
+            }
+        });
+
+        // Performance monitoring
+        function monitorPerformance() {
+            if (isExamActive) {
+                const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                if (connection) {
+                    logActivity('Network status', {
+                        effectiveType: connection.effectiveType,
+                        downlink: connection.downlink,
+                        rtt: connection.rtt
+                    });
+                }
+            }
+        }
+
+        // Monitor network status every 30 seconds
+        setInterval(monitorPerformance, 30000);
+
+        // Prevent zoom
+        document.addEventListener('wheel', function(e) {
+            if (e.ctrlKey) {
+                e.preventDefault();
+                logSecurityEvent('Zoom attempt prevented');
+                return false;
+            }
+        }, { passive: false });
+
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '0')) {
+                e.preventDefault();
+                logSecurityEvent('Keyboard zoom attempt prevented');
+                return false;
+            }
+        });
+
+        // Battery status monitoring (for detecting if device is being charged during exam)
+        if ('getBattery' in navigator) {
+            navigator.getBattery().then(function(battery) {
+                battery.addEventListener('chargingchange', function() {
+                    if (isExamActive) {
+                        logActivity('Battery charging status changed', {
+                            charging: battery.charging,
+                            level: Math.round(battery.level * 100)
+                        });
+                    }
+                });
+            });
+        }
+
+        console.log('🔒 Secure Exam Platform Initialized');
+        console.log('📋 Features: Camera/Mic monitoring, Fullscreen enforcement, Tab switching detection, Activity logging, Time management');
+        console.log('⚠️  Security measures active: Right-click disabled, Developer tools blocked, Print prevention, Text selection limited');
+    </script>
+</body>
+</html>

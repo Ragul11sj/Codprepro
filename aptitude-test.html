@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="testTitle">Aptitude Test</title>
+    <style>
+        /* --- Shared Styling (Header/Footer) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            transition: opacity 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            opacity: 0.8;
+        }
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #f5f7fa;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section a {
+            color: #d1d5db;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+        }
+
+        /* --- Test Specific Styling --- */
+        .test-header-bar {
+            background: #fff;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .test-info-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .test-title h2 {
+            font-size: 24px;
+            color: #667eea;
+        }
+        .timer-display {
+            background: #fef3c7;
+            color: #b45309;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        .question-main-area {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+        .question-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .question-content h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        .question-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .options label {
+            display: block;
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 1px solid #eee;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .options label:hover {
+            background: #f3f4f6;
+            border-color: #667eea;
+        }
+        .options input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+        .options label.selected {
+            background: #e0e7ff;
+            border-color: #667eea;
+            font-weight: 600;
+        }
+
+        .question-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .nav-buttons button, .action-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .nav-buttons .prev-btn {
+            background: #9ca3af;
+            color: white;
+        }
+        .nav-buttons .next-btn {
+            background: #667eea;
+            color: white;
+        }
+        .action-buttons .bookmark-btn, .action-buttons .hint-btn {
+            background: #f3f4f6;
+            color: #4b5563;
+            border: 1px solid #ddd;
+            margin-right: 10px;
+        }
+        .finish-btn {
+            background: #f87171;
+            color: white;
+            padding: 10px 30px;
+        }
+        
+        .navigation-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .question-map-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .q-map-item {
+            padding: 10px;
+            background: #e5e7eb;
+            color: #4b5563;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .q-map-item.current {
+            background: #667eea;
+            color: white;
+        }
+        .q-map-item.answered {
+            background: #22c55e;
+            color: white;
+        }
+        .q-map-item.marked {
+            background: #f59e0b;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CodePrep Pro</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="aptitude.html" class="active">Aptitude</a></li>
+                    <li><a href="coding.html">Coding</a></li>
+                    <li><a href="hr.html">HR Interviews</a></li>
+                    <li><a href="roadmap.html">Roadmaps</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="amcat.html">Secure Test</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="test-header-bar">
+        <div class="container test-info-grid">
+            <div class="test-title">
+                <h2>Aptitude Test: <span id="categoryName">Loading...</span></h2>
+            </div>
+            <div class="timer-display">
+                ⏱️ <span id="testTimer">30:00</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="aptitude-test-interface">
+        <div class="container">
+            <div class="question-main-area">
+                <div class="question-panel">
+                    <div class="question-header">
+                        <span class="question-number" id="questionNumberDisplay">Question 1 of 30</span>
+                    </div>
+                    <div class="question-content" id="questionContent">
+                        <h3>Loading Question...</h3>
+                        <p>Please wait while the test data loads.</p>
+                    </div>
+                    <div class="options" id="optionsContainer">
+                        </div>
+                    <div class="question-actions">
+                        <div class="action-buttons">
+                            <button class="bookmark-btn" onclick="toggleBookmark()">🔖 Bookmark</button>
+                            <button class="hint-btn" onclick="showHint()">💡 Hint (1 left)</button>
+                            <span id="companyTag" style="font-weight: 600; color: #764ba2; margin-left: 20px;"></span>
+                        </div>
+                        <div class="nav-buttons">
+                            <button class="prev-btn" onclick="prevQuestion()" disabled>← Previous</button>
+                            <button class="next-btn" id="nextQuestionBtn" onclick="nextQuestion()">Next Question →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation-panel">
+                    <h3>Question Map</h3>
+                    <p>Click a number to jump to a question.</p>
+                    <div class="question-map-grid" id="questionMap">
+                        </div>
+                    <button class="start-practice-btn finish-btn" style="width: 100%; margin-top: 30px;" onclick="finishTest()">Finish Test</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Companies</h4>
+                <ul>
+                    <li><a href="#">Google Questions</a></li>
+                    <li><a href="#">Amazon Prep</a></li>
+                    <li><a href="#">Microsoft Practice</a></li>
+                    <li><a href="#">TCS Questions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CodePrep Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- MOCK DATABASE (30 Questions - Spanning all topics and companies) ---
+        const MOCK_QUESTIONS = [
+            // 1. Number Systems (Q1 - Q4)
+            { id: 1, category: 'number-systems', company: 'TCS Questions', text: 'What is the sum of the first 10 prime numbers?', options: ['129', '100', '135', '110'], answer: '129' },
+            { id: 2, category: 'number-systems', company: 'Amazon Prep', text: 'Find the largest number that divides 60 and 75 exactly (HCF).', options: ['5', '10', '15', '20'], answer: '15' },
+            { id: 3, category: 'number-systems', company: 'Microsoft Practice', text: 'Which of the following is divisible by 9?', options: ['1234', '5678', '9876', '2736'], answer: '2736' },
+            { id: 4, category: 'number-systems', company: 'Google Questions', text: 'A number when divided by 296 gives a remainder of 75. If the same number is divided by 37, the remainder is:', options: ['8', '1', '2', '3'], answer: '1' },
+            
+            // 2. Algebra (Q5 - Q8)
+            { id: 5, category: 'algebra', company: 'Amazon Prep', text: 'If 3x + 2y = 12 and 2x - y = 1, what is the value of x + y?', options: ['3', '4', '5', '6'], answer: '5' },
+            { id: 6, category: 'algebra', company: 'Microsoft Practice', text: 'Solve for x: x² - 5x + 6 = 0', options: ['(1, 6)', '(2, 3)', '(-2, -3)', '(-1, -6)'], answer: '(2, 3)' },
+            { id: 7, category: 'algebra', company: 'Google Questions', text: 'If $a^2 + b^2 = 25$ and $a - b = 3$, find the value of $ab$.', options: ['8', '10', '12', '16'], answer: '8' },
+            { id: 8, category: 'algebra', company: 'TCS Questions', text: 'The sum of two numbers is 25 and their difference is 13. Find the product of the two numbers.', options: ['102', '104', '114', '130'], answer: '114' },
+
+            // 3. Geometry (Q9 - Q12)
+            { id: 9, category: 'geometry', company: 'TCS Questions', text: 'The area of a circle is $154 cm^2$. What is its radius? (Use $\pi=22/7$)', options: ['7 cm', '14 cm', '21 cm', '3.5 cm'], answer: '7 cm' },
+            { id: 10, category: 'geometry', company: 'Microsoft Practice', text: 'Find the area of a rectangle with length 12m and perimeter 36m.', options: ['$48 m^2$', '$72 m^2$', '$36 m^2$', '$108 m^2$'], answer: '$72 m^2$' },
+            { id: 11, category: 'geometry', company: 'Google Questions', text: 'The area of a semi-circle is 77 sq cm. Find its diameter.', options: ['7 cm', '14 cm', '21 cm', '28 cm'], answer: '14 cm' },
+            { id: 12, category: 'geometry', company: 'Amazon Prep', text: 'The ratio of the volume of two spheres is 8:27. What is the ratio of their surface areas?', options: ['2:3', '4:9', '8:9', '4:27'], answer: '4:9' },
+            
+            // 4. Percentage & Profit Loss (Q13 - Q16)
+            { id: 13, category: 'percentage', company: 'Amazon Prep', text: 'A shopkeeper sells an item for $120, making a 20% profit. What was the cost price?', options: ['$90', '$100', '$96', '$105'], answer: '$100' },
+            { id: 14, category: 'percentage', company: 'TCS Questions', text: 'If a salary is increased by 10% and then decreased by 10%, what is the net change?', options: ['0% change', '1% increase', '1% decrease', '0.5% decrease'], answer: '1% decrease' },
+            { id: 15, category: 'percentage', company: 'Microsoft Practice', text: 'What percentage of 70 is 28?', options: ['40%', '30%', '50%', '35%'], answer: '40%' },
+            { id: 16, category: 'percentage', company: 'Google Questions', text: 'The population of a town increased by 5% annually. If the current population is 16000, what was it a year ago?', options: ['15238', '15200', '15500', '16800'], answer: '15238' },
+            
+            // 5. Time & Work (Q17 - Q20)
+            { id: 17, category: 'time-work', company: 'TCS Questions', text: 'A can do a piece of work in 10 days, and B can do it in 15 days. How many days will they take together?', options: ['6 days', '7 days', '8 days', '5 days'], answer: '6 days' },
+            { id: 18, category: 'time-work', company: 'Amazon Prep', text: 'A pipe can fill a tank in 4 hours, and another can empty it in 6 hours. If both are open, how long to fill the tank?', options: ['10 hours', '12 hours', '8 hours', '15 hours'], answer: '12 hours' },
+            { id: 19, category: 'time-work', company: 'Microsoft Practice', text: 'A train 100m long passes a pole in 5 seconds. What is its speed in m/s?', options: ['20 m/s', '50 m/s', '10 m/s', '25 m/s'], answer: '20 m/s' },
+            { id: 20, category: 'time-work', company: 'Google Questions', text: 'A cyclist covers 900 meters in 2 minutes 30 seconds. What is the speed in km/hr?', options: ['21.6 km/hr', '20 km/hr', '25 km/hr', '30 km/hr'], answer: '21.6 km/hr' },
+            
+            // 6. Data Interpretation (Q21 - Q23)
+            { id: 21, category: 'data-interpretation', company: 'Google Questions', text: 'If production rose from 500 units to 650 units, what is the percentage increase?', options: ['20%', '25%', '30%', '15%'], answer: '30%' },
+            { id: 22, category: 'data-interpretation', company: 'TCS Questions', text: 'A survey found 40% liked Tea, 50% liked Coffee, and 10% liked both. What percentage liked neither?', options: ['10%', '20%', '30%', '0%'], answer: '20%' },
+            { id: 23, category: 'data-interpretation', company: 'Amazon Prep', text: 'In a class of 50 students, 30% are boys. How many girls are there?', options: ['15', '35', '30', '20'], answer: '35' },
+            
+            // 7. Logical Reasoning (Q24 - Q30)
+            { id: 24, category: 'logical-reasoning', company: 'TCS Questions', text: 'Pointing to a man, a woman said, "His mother is the only daughter of my mother-in-law." How is the man related to the woman?', options: ['Son', 'Nephew', 'Brother', 'Cousin'], answer: 'Son' },
+            { id: 25, category: 'logical-reasoning', company: 'Microsoft Practice', text: 'Find the next number in the series: 2, 5, 9, 14, ?', options: ['20', '21', '19', '18'], answer: '20' },
+            { id: 26, category: 'logical-reasoning', company: 'Google Questions', text: 'If in a code, MIND is written as KGLB, what is ARGUE written as?', options: ['YPESD', 'YPEQC', 'YPOED', 'YPGQC'], answer: 'YPEQC' },
+            { id: 27, category: 'logical-reasoning', company: 'Amazon Prep', text: 'Find the missing term: B2, D4, F6, ?, J10, L12', options: ['H8', 'G7', 'I9', 'H7'], answer: 'H8' },
+            { id: 28, category: 'logical-reasoning', company: 'TCS Questions', text: 'If A is the brother of B, C is the mother of A, D is the father of C, then A is the grandfather of D.', options: ['True', 'False'], answer: 'False' },
+            { id: 29, category: 'logical-reasoning', company: 'Microsoft Practice', text: 'Statement: All dogs are cats. All cats are animals. Conclusion: All dogs are animals.', options: ['Valid', 'Invalid', 'Cannot Conclude'], answer: 'Valid' },
+            { id: 30, category: 'logical-reasoning', company: 'Google Questions', text: 'Which word cannot be formed from the letters of the word MEASUREMENT?', options: ['ASSURE', 'SUMMER', 'MASTER', 'MANTRA'], answer: 'MANTRA' },
+        ];
+
+        // --- Core Variables ---
+        let categoryId;
+        let questions = []; 
+        let currentQuestionIndex = 0;
+        let testDuration = 30 * 60; // 30 minutes in seconds
+        let timeLeft = testDuration;
+        let timerInterval;
+        let questionState = {}; 
+        const MAX_QUESTIONS = 30; // Max questions per test
+
+        // --- Utility Functions (Same as previous, included for completeness) ---
+
+        function getCategoryName(id) {
+            const map = {
+                'number-systems': 'Number Systems', 'algebra': 'Algebra', 'geometry': 'Geometry', 'percentage': 'Percentage & Profit Loss',
+                'time-work': 'Time & Work', 'data-interpretation': 'Data Interpretation', 'logical-reasoning': 'Logical Reasoning',
+                'verbal-ability': 'Verbal Ability', 'default': 'General Aptitude Mix'
+            };
+            return map[id] || map['default'];
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function formatTime(totalSeconds) {
+            const m = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            const s = String(totalSeconds % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(timerTick, 1000);
+        }
+
+        function timerTick() {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timeLeft = 0;
+                document.getElementById('testTimer').textContent = 'TIME UP!';
+                alert('Time\'s up! The test will now submit.');
+                finishTest();
+                return;
+            }
+            timeLeft--;
+            document.getElementById('testTimer').textContent = formatTime(timeLeft);
+        }
+
+        function loadQuestions() {
+            const urlParams = new URLSearchParams(window.location.search);
+            categoryId = urlParams.get('category') || 'default';
+            document.getElementById('categoryName').textContent = getCategoryName(categoryId);
+            document.title = getCategoryName(categoryId) + ' Test - CodePrep Pro';
+
+            let filteredQuestions = MOCK_QUESTIONS.filter(q => q.category === categoryId);
+            
+            if (filteredQuestions.length === 0 || categoryId === 'default' || categoryId === 'verbal-ability' || filteredQuestions.length < 20) {
+                 // For low question counts or mixed categories, shuffle the whole list and take 30
+                shuffleArray(MOCK_QUESTIONS);
+                questions = MOCK_QUESTIONS.slice(0, MAX_QUESTIONS);
+            } else {
+                // If a specific category has questions, shuffle them
+                shuffleArray(filteredQuestions);
+                questions = filteredQuestions.slice(0, MAX_QUESTIONS);
+            }
+            
+            questions.forEach(q => {
+                questionState[q.id] = { answer: null, marked: false };
+            });
+
+            document.getElementById('questionNumberDisplay').textContent = `Question 1 of ${questions.length}`;
+
+            renderQuestion();
+            renderQuestionMap();
+            startTimer();
+        }
+        
+        function saveCurrentAnswer() {
+            if (!questions.length) return;
+            const currentQ = questions[currentQuestionIndex];
+            const selectedOption = document.querySelector('input[name="answer"]:checked');
+            
+            questionState[currentQ.id].answer = selectedOption ? selectedOption.value : null;
+
+            const mapItem = document.getElementById(`qmap-${currentQ.id}`);
+            if (mapItem) {
+                mapItem.classList.remove('answered');
+                mapItem.classList.remove('marked');
+                
+                const currentState = questionState[currentQ.id];
+
+                if (currentState.answer) {
+                    mapItem.classList.add('answered');
+                }
+                if (currentState.marked) {
+                    mapItem.classList.add('marked');
+                }
+            }
+        }
+        
+        function renderQuestion() {
+            if (!questions.length) return;
+
+            const q = questions[currentQuestionIndex];
+            const contentDiv = document.getElementById('questionContent');
+            const optionsDiv = document.getElementById('optionsContainer');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            const bookmarkBtn = document.querySelector('.bookmark-btn');
+            const companyTag = document.getElementById('companyTag');
+
+            document.getElementById('questionNumberDisplay').textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            companyTag.textContent = q.company ? `Source: ${q.company}` : 'Source: General';
+
+            contentDiv.innerHTML = `<h3>Question:</h3><p>${q.text}</p>`;
+
+            optionsDiv.innerHTML = q.options.map(opt => {
+                const isChecked = questionState[q.id].answer === opt;
+                return `
+                    <label class="option">
+                        <input type="radio" name="answer" value="${opt}" ${isChecked ? 'checked' : ''}>
+                        <span>${opt}</span>
+                    </label>
+                `;
+            }).join('');
+            
+            document.querySelectorAll('input[name="answer"]').forEach(input => {
+                input.addEventListener('change', saveCurrentAnswer);
+                input.parentNode.addEventListener('click', function() {
+                    document.querySelectorAll('.options label').forEach(label => label.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+                if(input.checked) {
+                    input.parentNode.classList.add('selected');
+                }
+            });
+
+            prevBtn.disabled = currentQuestionIndex === 0;
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.textContent = 'Submit Test';
+            } else {
+                nextBtn.textContent = 'Next Question →';
+            }
+
+            bookmarkBtn.classList.toggle('active', questionState[q.id].marked);
+            bookmarkBtn.textContent = questionState[q.id].marked ? '★ Bookmarked' : '🔖 Bookmark';
+            
+            document.querySelectorAll('.q-map-item').forEach(item => item.classList.remove('current'));
+            document.getElementById(`qmap-${q.id}`).classList.add('current');
+        }
+
+        function renderQuestionMap() {
+            const mapDiv = document.getElementById('questionMap');
+            mapDiv.innerHTML = questions.map((q, index) => {
+                const currentState = questionState[q.id];
+                let className = '';
+                if (currentState.answer) className += ' answered';
+                if (currentState.marked) className += ' marked';
+                
+                return `<div id="qmap-${q.id}" class="q-map-item ${className}" onclick="jumpToQuestion(${index})">${index + 1}</div>`;
+            }).join('');
+            
+            if (questions.length > 0) {
+                document.getElementById(`qmap-${questions[currentQuestionIndex].id}`).classList.add('current');
+            }
+        }
+        
+        function nextQuestion() {
+            saveCurrentAnswer();
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+                renderQuestionMap();
+            } else {
+                finishTest();
+            }
+        }
+
+        function prevQuestion() {
+            saveCurrentAnswer();
+            
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+                renderQuestionMap();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            saveCurrentAnswer();
+            
+            if (index >= 0 && index < questions.length) {
+                currentQuestionIndex = index;
+                renderQuestion();
+                renderQuestionMap();
+            }
+        }
+        
+        function toggleBookmark() {
+            if (!questions.length) return;
+            const currentQ = questions[currentQuestionIndex];
+            const isMarked = questionState[currentQ.id].marked;
+            
+            questionState[currentQ.id].marked = !isMarked;
+            
+            const bookmarkBtn = document.querySelector('.bookmark-btn');
+            bookmarkBtn.classList.toggle('active');
+            bookmarkBtn.textContent = questionState[currentQ.id].marked ? '★ Bookmarked' : '🔖 Bookmark';
+
+            const mapItem = document.getElementById(`qmap-${currentQ.id}`);
+            if (mapItem) {
+                mapItem.classList.toggle('marked', questionState[currentQ.id].marked);
+            }
+            if(questionState[currentQ.id].answer) mapItem.classList.add('answered');
+        }
+
+        function showHint() {
+             alert("Hint feature coming soon! (This is where a brief explanation or formula could appear)");
+        }
+        
+        function finishTest() {
+            saveCurrentAnswer();
+            clearInterval(timerInterval);
+
+            let correct = 0;
+            let attempted = 0;
+
+            questions.forEach(q => {
+                const state = questionState[q.id];
+                if (state.answer) attempted++;
+                if (state.answer === q.answer) correct++;
+            });
+
+            const total = questions.length;
+            const incorrect = attempted - correct;
+            const unattempted = total - attempted;
+
+            alert(`Test Finished!
+Category: ${getCategoryName(categoryId)}
+Total Questions: ${total}
+Attempted: ${attempted}
+Correct: ${correct}
+Incorrect: ${incorrect}
+Unattempted: ${unattempted}
+
+You scored: ${correct} out of ${total} (${((correct / total) * 100).toFixed(2)}%)
+            
+(Returning to the main page...)`);
+            
+            // Redirect back to the category selection page
+            window.location.href = 'aptitude.html';
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', loadQuestions);
+    </script>
+</body>
+</html>
