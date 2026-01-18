@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Login Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        input, button { width: 100%; padding: 10px; margin: 5px 0; font-size: 16px; }
+        button { background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        .result { margin: 20px 0; padding: 15px; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h2>🧪 Quick Email Login Test</h2>
+    <p>Testing the newly created user:</p>
+    
+    <div style="background: #e9ecef; padding: 10px; border-radius: 4px; margin: 10px 0;">
+        <strong>Just Created User:</strong><br>
+        Username: <code>newuser1755613735717</code><br>
+        Email: <code>newuser1755613735717@example.com</code><br>
+        Password: <code>securePassword123</code>
+    </div>
+
+    <h3>Test 1: Login with Username</h3>
+    <input type="text" id="username" value="newuser1755613735717" placeholder="Username">
+    <input type="password" id="password1" value="securePassword123" placeholder="Password">
+    <button onclick="testLogin('username')">Test Username Login</button>
+
+    <h3>Test 2: Login with Email (Should work after restart)</h3>
+    <input type="text" id="email" value="newuser1755613735717@example.com" placeholder="Email">
+    <input type="password" id="password2" value="securePassword123" placeholder="Password">
+    <button onclick="testLogin('email')">Test Email Login</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function testLogin(type) {
+            const input = document.getElementById(type).value;
+            const password = document.getElementById(type === 'username' ? 'password1' : 'password2').value;
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: input, password: password }),
+                });
+
+                const data = await response.json();
+                const result = document.getElementById('result');
+                
+                if (response.ok && data.success) {
+                    result.className = 'result success';
+                    result.innerHTML = `✅ <strong>${type.toUpperCase()} LOGIN SUCCESSFUL!</strong><br><br>
+                        User: ${data.user.username}<br>
+                        Email: ${data.user.email}<br>
+                        You used: ${input}<br><br>
+                        ${type === 'email' ? '<strong>🎉 EMAIL LOGIN IS WORKING!</strong>' : '<strong>Username login confirmed!</strong>'}`;
+                } else {
+                    result.className = 'result error';
+                    result.innerHTML = `❌ <strong>${type.toUpperCase()} LOGIN FAILED</strong><br><br>
+                        Error: ${data.message}<br>
+                        You tried: ${input}<br><br>
+                        ${type === 'email' ? 'Email login not working yet - server may need restart' : 'Check username/password'}`;
+                }
+            } catch (error) {
+                const result = document.getElementById('result');
+                result.className = 'result error';
+                result.innerHTML = `❌ Network Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
